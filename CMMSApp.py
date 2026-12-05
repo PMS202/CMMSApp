@@ -826,21 +826,18 @@ class OEEAppWindow(QtWidgets.QMainWindow):
             self.ui.OEE_year_edit.clear()
             self.ui.OEE_year_edit.addItems([str(year[0]) for year in year_exist])
             self.ui.OEE_year_edit.setCurrentText(str(self.ui.today.year))
-            self.OEE_filter_changing(change_object="area", area_cbb = self.ui.OEE_area_cbb, model_cbb = self.ui.OEE_model_cbb, line_cbb = self.ui.OEE_line_cbb, process_cbb = self.ui.OEE_process_cbb, period_cbb = self.ui.OEE_period_edit)
-            self.OEE_filter_changing(change_object="overview_mode", area_cbb = self.ui.OEE_area_cbb, model_cbb = self.ui.OEE_model_cbb, line_cbb = self.ui.OEE_line_cbb, process_cbb = self.ui.OEE_process_cbb, period_cbb = self.ui.OEE_period_edit)
+            self.OEE_filter_changing(change_object="overview_mode", area_cbb = self.ui.OEE_area_cbb, model_cbb = self.ui.OEE_model_cbb, line_cbb = self.ui.OEE_line_cbb, period_cbb = self.ui.OEE_period_edit)
             self.safe_connect(self.ui.OEE_calendar_widget.currentPageChanged, lambda year,
                             month: self.update_date_from_calendar(year, month, self.ui.OEE_period_edit))
-            self.safe_connect(self.ui.OEE_area_cbb.currentTextChanged, lambda: self.OEE_filter_changing(change_object="area", area_cbb = self.ui.OEE_area_cbb, model_cbb = self.ui.OEE_model_cbb, line_cbb = self.ui.OEE_line_cbb, process_cbb = self.ui.OEE_process_cbb, period_cbb = self.ui.OEE_period_edit))
-            self.safe_connect(self.ui.OEE_model_cbb.currentTextChanged, lambda: self.OEE_filter_changing(change_object="model", area_cbb = self.ui.OEE_area_cbb, model_cbb = self.ui.OEE_model_cbb, line_cbb = self.ui.OEE_line_cbb, process_cbb = self.ui.OEE_process_cbb, period_cbb = self.ui.OEE_period_edit))
-            self.safe_connect(self.ui.OEE_line_cbb.currentTextChanged, lambda: self.OEE_filter_changing(change_object="line", area_cbb = self.ui.OEE_area_cbb, model_cbb = self.ui.OEE_model_cbb, line_cbb = self.ui.OEE_line_cbb, process_cbb = self.ui.OEE_process_cbb, period_cbb = self.ui.OEE_period_edit))
-            self.safe_connect(self.ui.OEE_load_filter_btn.clicked, lambda: self.OEE_load_filter())
-            self.safe_connect(self.ui.OEE_month_radio.clicked, lambda: self.OEE_filter_changing(change_object="period", area_cbb = self.ui.OEE_area_cbb, model_cbb = self.ui.OEE_model_cbb, line_cbb = self.ui.OEE_line_cbb, process_cbb = self.ui.OEE_process_cbb, period_cbb = self.ui.OEE_period_edit))
-            self.safe_connect(self.ui.OEE_year_radio.clicked, lambda: self.OEE_filter_changing(change_object="period", area_cbb = self.ui.OEE_area_cbb, model_cbb = self.ui.OEE_model_cbb, line_cbb = self.ui.OEE_line_cbb, process_cbb = self.ui.OEE_process_cbb, period_cbb = self.ui.OEE_year_edit))
-            self.safe_connect(self.ui.OEE_period_edit.dateChanged, lambda: self.OEE_filter_changing(change_object="period", area_cbb = self.ui.OEE_area_cbb, model_cbb = self.ui.OEE_model_cbb, line_cbb = self.ui.OEE_line_cbb, process_cbb = self.ui.OEE_process_cbb, period_cbb = self.ui.OEE_period_edit))
+            self.safe_connect(self.ui.OEE_area_cbb.currentTextChanged, lambda: self.OEE_filter_changing(change_object="area", area_cbb = self.ui.OEE_area_cbb, model_cbb = self.ui.OEE_model_cbb, line_cbb = self.ui.OEE_line_cbb, period_cbb = self.ui.OEE_period_edit))
+            self.safe_connect(self.ui.OEE_model_cbb.currentTextChanged, lambda: self.OEE_filter_changing(change_object="model", area_cbb = self.ui.OEE_area_cbb, model_cbb = self.ui.OEE_model_cbb, line_cbb = self.ui.OEE_line_cbb, period_cbb = self.ui.OEE_period_edit))
+            self.safe_connect(self.ui.OEE_line_cbb.currentTextChanged, lambda: self.OEE_filter_changing(change_object="line", area_cbb = self.ui.OEE_area_cbb, model_cbb = self.ui.OEE_model_cbb, line_cbb = self.ui.OEE_line_cbb, period_cbb = self.ui.OEE_period_edit))
+            self.safe_connect(self.ui.OEE_month_radio.clicked, lambda: self.OEE_filter_changing(change_object="period", area_cbb = self.ui.OEE_area_cbb, model_cbb = self.ui.OEE_model_cbb, line_cbb = self.ui.OEE_line_cbb, period_cbb = self.ui.OEE_period_edit))
+            self.safe_connect(self.ui.OEE_year_radio.clicked, lambda: self.OEE_filter_changing(change_object="period", area_cbb = self.ui.OEE_area_cbb, model_cbb = self.ui.OEE_model_cbb, line_cbb = self.ui.OEE_line_cbb, period_cbb = self.ui.OEE_year_edit))
+            self.safe_connect(self.ui.OEE_period_edit.dateChanged, lambda: self.OEE_filter_changing(change_object="period", area_cbb = self.ui.OEE_area_cbb, model_cbb = self.ui.OEE_model_cbb, line_cbb = self.ui.OEE_line_cbb, period_cbb = self.ui.OEE_period_edit))
             self.safe_connect(self.ui.OEE_overview_mode_btn.clicked, lambda: self.OEE_filter_changing(change_object="overview_mode", area_cbb = self.ui.OEE_area_cbb ,period_cbb = self.ui.OEE_period_edit))
             def detail_mode_change():
-                self.OEE_filter_changing(change_object="detail_mode",  area_cbb = self.ui.OEE_area_cbb, model_cbb = self.ui.OEE_model_cbb, line_cbb = self.ui.OEE_line_cbb, process_cbb = self.ui.OEE_process_cbb, period_cbb = self.ui.OEE_period_edit)
-                self.OEE_load_filter()
+                self.OEE_filter_changing(change_object="detail_mode",  area_cbb = self.ui.OEE_area_cbb, model_cbb = self.ui.OEE_model_cbb, line_cbb = self.ui.OEE_line_cbb, period_cbb = self.ui.OEE_period_edit)
             self.safe_connect(self.ui.OEE_detail_mode_btn.clicked, lambda: detail_mode_change())
             self.ui.OEE_comment_text_edit.dropEvent = lambda event: self.action_text_drop_event(widget=self.ui.OEE_comment_text_edit, event=event)
             self.ui.OEE_comment_text_edit.mousePressEvent = lambda event: self.action_text_mouse_press_event(widget=self.ui.OEE_comment_text_edit, event=event)
@@ -853,6 +850,7 @@ class OEEAppWindow(QtWidgets.QMainWindow):
     def OEE_overview_dashboard(self, area_name, month, year):
         self.spinner.start()
         QtCore.QTimer.singleShot(15000,self.spinner.stop)
+        print("OEE_overview_dashboard")
         area_name = area_name
         month = month
         year = year
@@ -1053,19 +1051,17 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                 total_oee.loc[i, "mtbf_target"] = mtbf_target_value
             max_mttr_value = max(total_oee["mttr_value"].max(), total_oee["mttr_target"].max())
             max_mtbf_value = max(total_oee["mtbf_value"].max(), total_oee["mtbf_target"].max())
-            oee_avr_percentage = total_oee["OEE_percentage"].mean()
-            highest_performing_line = total_oee.loc[total_oee["OEE_percentage"].idxmax()]["line_name"]
-            lowest_performing_line = total_oee.loc[total_oee["OEE_percentage"].idxmin()]["line_name"]
-            model_runned = total_oee["model_name"].unique()
+            total_oee["ideal_time"] = total_oee["cycle_time_seconds"] * ( total_oee["OK_qty"] + total_oee["NG_qty"] )
+            A_total_percentage =  ( total_oee["Available_Time"].sum() / total_oee["planed_time"].sum())
+            P_total_percentage =  ( total_oee["ideal_time"].sum() / ( total_oee["Available_Time"].sum()*60 ) ) 
+            Q_total_percentage =  ( total_oee["OK_qty"].sum() / ( total_oee["OK_qty"].sum() +  total_oee["NG_qty"].sum() ))
+            oee_total_percentage = A_total_percentage * P_total_percentage * Q_total_percentage
             mttr_target_value = dt_area_target_df["mttr_target_value"]
             mtbf_target_value = dt_area_target_df["mtbf_target_value"]
             self.ui.OEE_area_target.setText(f"{oee_target_df.loc[oee_target_df['line_name'] == area_name, 'OEE_target'].values[0]}%")
             self.ui.MTTR_area_target.setText(f"{mttr_target_value:.1f} min" if mttr_target_value is not None else "N/A")
             self.ui.MTBF_area_target.setText(f"{mtbf_target_value:.1f} min" if mtbf_target_value is not None else "N/A")
-            self.ui.Number_production_model.setText(f"{len(model_runned)}/{model_count}")
-            self.ui.OEE_area_value.setText(f"{oee_avr_percentage*100:.2f}%")
-            self.ui.OEE_highest_perfom_value.setText(f"{highest_performing_line} ({total_oee['OEE_percentage'].max()*100:.1f}%)")
-            self.ui.OEE_lowest_perfom_value.setText(f"{lowest_performing_line} ({total_oee['OEE_percentage'].min()*100:.1f}%)")
+            self.ui.OEE_area_value.setText(f"{oee_total_percentage*100:.2f}%")
             mini_card_widgets_list = []
             group_cols = [
                 "area_name",
@@ -1110,7 +1106,6 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                 self.ui.OEE_dashboard_view_stacked_widget.setCurrentWidget(self.ui.OEE_detail_view_page)
                 self.ui.OEE_line_cbb.setCurrentText(line_name)
                 self.ui.OEE_model_cbb.setCurrentText(model_name)
-                # self.ui.OEE_process_cbb.setCurrentText(process)
                 self.ui.OEE_detail_mode_btn.setChecked(True)
                 self.OEE_filter_changing(change_object="detail_mode",clicked = False)
                 self.OEE_load_filter()
@@ -1119,7 +1114,6 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                 data_prepare = {
                     "line_name": result_df.loc[i, "line_name"],
                     "model_name": result_df.loc[i, "model_name"],
-                    # "process": total_oee.loc[i, "process"],
                     "availability_value": result_df.loc[i, "Availability_percentage"],
                     "performance_value": result_df.loc[i, "Performance_percentage"],
                     "quality_value": result_df.loc[i, "Quality_percentage"],
@@ -1176,12 +1170,18 @@ class OEEAppWindow(QtWidgets.QMainWindow):
             "s": f"{seconds:02d}"
         }
 
-    def refesh_OEE_page(self, area_name, model_name, month, year, line, process):
+    def refesh_OEE_page(self, area_name, model_name, month, year, line):
         self.spinner.start()
         QtCore.QTimer.singleShot(15000,self.spinner.stop)
+        print("refesh_OEE_page")
+        print(area_name)
+        print(model_name)
+        print(month)
+        print(year)
+        print(line)
         if month == 0:
             period_query = "MONTH(ore.production_date)"
-            filter_scripts = ''' AND YEAR(production_date) = :year '''
+            filter_scripts = ''' AND YEAR(ore.production_date) = :year '''
             filter_scripts_wt = f'''AND YEAR(lot.operation_date) = :year'''
             filter_scripts_dt = '''AND YEAR(Date) = :year'''
             filter_scripts_comment = '''AND dact.for_month is NULL AND dact.for_year = :for_year'''
@@ -1196,22 +1196,57 @@ class OEEAppWindow(QtWidgets.QMainWindow):
             filter_scripts_wt = f'''AND MONTH(lot.operation_date) = :month AND YEAR(lot.operation_date) = :year'''
             filter_scripts_dt = ''' AND MONTH(Date) = :month AND YEAR(Date) = :year'''
             filter_scripts_comment = ''' AND dact.for_month = :for_month AND dact.for_year = :for_year'''
-            filter_scripts_cycletime = f'''WHERE mct.create_at <= :date
-                                           ORDER BY mct.create_at DESC
-                                           LIMIT 1;'''
+            filter_scripts_cycletime = f'''WHERE mct.create_at < :date
+                                           ORDER BY mct.create_at DESC;'''
             previous_month = month - 1 if month > 1 else 12
             previous_year = year if month > 1 else year - 1
             ismonthly = True
         
         def fetch_data():
-            oee_data = self.database_process.query(sql=f'''SELECT ore.area_name, ore.line_name, ore.model_name, ore.process, ore.production_date, ore.operation_hours, ore.planed_time, 
+            oee_data = self.database_process.query(sql=f'''SELECT ore.area_name, ore.line_name, ore.model_name, ore.production_date, ore.operation_hours, ore.planed_time, 
                                                             ore.OK_qty, ore.NG_qty, ore.Total_Loss, ore.Repair_Time, ore.Available_Time, ore.Availability_percentage, ore.Performance_percentage, 
                                                             ore.Quality_percentage, ore.OEE_percentage
                                                     FROM `oee_report` as ore
                                                     WHERE ore.area_name = :area_name 
-                                                    AND ore.model_name = :model_name 
-                                                    {filter_scripts}
-                                                    AND ore.line_name = :line AND ore.process = :process;''', params={"area_name": area_name, "model_name": model_name, "month": month, "year": year, "line": line, "process": process})
+                                                    AND ore.model_name = :model_name AND ore.line_name = :line
+                                                    {filter_scripts};''', params={"area_name": area_name, "model_name": model_name, "month": month, "year": year, "line": line})
+            # oee_data = self.database_process.query(sql=f'''WITH oee_data AS (
+            #                                                             SELECT ore.area_name, ore.line_name, ore.model_name, ore.process , mct.cycle_time_seconds, MONTH(ore.production_date) AS production_month, 
+            #                                                                 SUM(ore.operation_hours) AS total_operation_hours, SUM(ore.planed_time) AS total_planed_time, SUM(ore.OK_qty) AS total_OK_qty,
+            #                                                                 SUM(ore.NG_qty) AS total_NG_qty, SUM(ore.Total_Loss) AS total_Total_Loss, SUM(ore.Repair_Time) AS total_Repair_Time,
+            #                                                                 SUM(ore.Available_Time) AS total_Available_Time
+            #                                                             FROM `oee_report` as ore
+            #                                                             JOIN `product_models_oee` as pmo ON ore.model_name = pmo.model_name
+            #                                                             JOIN `production_lines` as pl ON ore.line_name = pl.line_name
+            #                                                             JOIN `machine_oee_register` AS mor ON pmo.model_id = mor.model_id AND mor.process = ore.process AND mor.line_id = pl.line_id
+            #                                                             JOIN machine_cycle_times AS mct ON mct.machine_id = mor.machine_id AND mct.model_id = pmo.model_id AND DATE_ADD(LAST_DAY(mct.create_at), INTERVAL 1 DAY) <= ore.production_date
+            #                                                             LEFT JOIN machine_cycle_times AS mct2 ON mct2.model_id = pmo.model_id AND mct2.machine_id = mor.machine_id AND DATE_ADD(LAST_DAY(mct2.create_at), INTERVAL 1 DAY) <= ore.production_date AND mct2.create_at > mct.create_at
+            #                                                             AND mct2.machine_id = mor.machine_id AND mct2.create_at > mct.create_at
+            #                                                             WHERE mct2.machine_id IS NULL
+            #                                                             AND ore.area_name = :area_name AND ore.line_name = :line_name AND ore.model_name = :model_name AND YEAR(ore.production_date) = :year
+            #                                                             GROUP BY ore.area_name, ore.line_name, ore.model_name, ore.process, mct.cycle_time_seconds, production_month
+            #                                                         ),
+            #                                                         add_ideal_time as (
+            #                                                             SELECT oee_data.area_name, oee_data.line_name, oee_data.model_name, oee_data.process , oee_data.production_month, 
+            #                                                             oee_data.total_operation_hours, oee_data.total_planed_time, oee_data.total_OK_qty,
+            #                                                                 oee_data.total_NG_qty, oee_data.total_Total_Loss, oee_data.total_Repair_Time, oee_data.cycle_time_seconds, 
+            #                                                                 oee_data.total_Available_Time, (oee_data.cycle_time_seconds * (oee_data.total_OK_qty + oee_data.total_NG_qty)) as ideal_time
+            #                                                         FROM oee_data
+            #                                                         ORDER BY oee_data.line_name, oee_data.model_name, oee_data.process )
+            #                                                         SELECT ait.area_name, ait.production_month,
+            #                                                             SUM(ait.total_OK_qty), SUM(ait.total_NG_qty), AVG(ait.cycle_time_seconds), SUM(ait.total_planed_time), SUM(ait.total_Total_Loss), SUM(ait.total_Available_Time), SUM(ait.ideal_time),
+            #                                                             ROUND(SUM(ait.total_Available_Time) / SUM(ait.total_planed_time) , 4) AS area_Availability_percentage,
+            #                                                             ROUND(SUM(ait.ideal_time) / (SUM(ait.total_Available_Time)*60) , 4) AS area_Performance_percentage,
+            #                                                             ROUND(SUM(ait.total_OK_qty) / (SUM(ait.total_OK_qty) + SUM(ait.total_NG_qty) ), 4) AS area_Quality_percentage, 
+            #                                                             ROUND(  
+            #                                                                     ( SUM(ait.total_Available_Time) / SUM(ait.total_planed_time)) *
+            #                                                                     ( SUM(ait.ideal_time) / (SUM(ait.total_Available_Time)*60) ) * 
+            #                                                                     ( SUM(ait.total_OK_qty) / (SUM(ait.total_OK_qty) + SUM(ait.total_NG_qty) ) ) , 4
+            #                                                             ) AS area_OEE_percentage
+            #                                                         FROM add_ideal_time as ait
+            #                                                         GROUP BY ait.area_name, ait.production_month
+            #                                                         ORDER BY ait.production_month ASC ;''', params={"area_name": area_name, "model_name": model_name, "month": month, "year": year, "line": line})
+            
             prev_working_time = self.database_process.query(sql=f'''SELECT SUM(lot.total_machine_operation)*60 - COALESCE(SUM(lot.total_machine_setup_time),0) - COALESCE(SUM(lot.total_machine_break_time),0) AS total_planed_time
                                                                 FROM `line_operation_times_view` as lot
                                                                 JOIN downtime_areas_production_lines as dapl ON lot.line_id = dapl.line_id
@@ -1226,30 +1261,29 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                                                                 WHERE da.downtime_area_name = :area_name AND pl.line_name = :line {filter_scripts_wt}
                                                                 GROUP BY month
                                                                 ORDER BY month ASC;''', params={"area_name": area_name, "month": month, "year": year, "line": line})
-            oee_targets = self.database_process.query(sql=f'''SELECT ot.date_created, ot.oee_target 
+            oee_targets = self.database_process.query(sql=f'''  SELECT ot.date_created, ot.oee_target 
                                                                 FROM `oee_targets` as ot
                                                                 JOIN `product_models_oee` as pmo ON ot.model_id = pmo.model_id
                                                                 JOIN `production_lines` as pl ON ot.line_id = pl.line_id
                                                                 WHERE pmo.model_name = :model_name
-                                                                AND pl.line_name = :line AND ot.process = :process
-                                                                AND ot.date_created <= :date
+                                                                AND pl.line_name = :line 
+                                                                AND ot.date_created < :date
                                                                 ORDER BY ot.date_created DESC;''', 
-                                                                params={"model_name": model_name, "line": line, "process": process, "date": f"{year}-{month:02d}-{calendar.monthrange(year, month)[1]}"})
+                                                                params={"model_name": model_name, "line": line, "date": f"{year}-{month:02d}-01"})
             downtime_target = self.database_process.query(sql=f'''SELECT mmt.created_at ,mmt.mttr_target_value, mmt.mtbf_target_value
                                                                 FROM `mttr_mtbf_targets` as mmt
                                                                 JOIN `production_lines` as pl ON mmt.line_id = pl.line_id
-                                                                WHERE pl.line_name = :line AND mmt.created_at <= :date
-                                                                ORDER BY mmt.created_at DESC;''', params={"line": line, "date": f"{year}-{month:02d}-{calendar.monthrange(year, month)[1]}"})
-            previous_oee_data = self.database_process.query(sql=f'''SELECT ore.area_name, ore.line_name, ore.model_name, ore.process, MONTH(ore.production_date), SUM(ore.planed_time), SUM(ore.`OK_qty`),
-                                                                SUM(`NG_qty`), SUM(`Total_Loss`), SUM(`Repair_Time`), SUM(`Available_Time`), AVG(`Availability_percentage`), AVG(`Performance_percentage`),
-                                                                AVG(`Quality_percentage`), AVG(`OEE_percentage`) 
+                                                                WHERE pl.line_name = :line AND mmt.created_at < :date
+                                                                ORDER BY mmt.created_at DESC;''', params={"line": line, "date": f"{year}-{month:02d}-01"})
+            previous_oee_data = self.database_process.query(sql=f'''SELECT ore.area_name, ore.line_name, ore.model_name, MONTH(ore.production_date), SUM(ore.planed_time), SUM(ore.`OK_qty`),
+                                                                SUM(`NG_qty`), SUM(`Total_Loss`), SUM(`Repair_Time`), SUM(`Available_Time`)
                                                                 FROM `oee_report` as ore
                                                                 WHERE ore.area_name = :area_name
                                                                 AND ore.model_name = :model_name
                                                                 {filter_scripts}
-                                                                AND ore.line_name = :line AND ore.process = :process
-                                                                GROUP BY ore.area_name, ore.line_name, ore.model_name, ore.process, MONTH(ore.production_date);''',
-                                                            params={"area_name": area_name, "model_name": model_name, "month": previous_month, "year": previous_year, "line": line, "process": process})
+                                                                AND ore.line_name = :line
+                                                                GROUP BY ore.area_name, ore.line_name, ore.model_name, MONTH(ore.production_date);''',
+                                                            params={"area_name": area_name, "model_name": model_name, "month": previous_month, "year": previous_year, "line": line})
             cycle_time = self.database_process.query(sql=f'''SELECT mct.create_at, mct.cycle_time_seconds
                                                             FROM machine_cycle_times AS mct
                                                             JOIN (
@@ -1257,21 +1291,21 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                                                                 FROM machine_oee_register AS mor
                                                                 JOIN product_models_oee AS pmo ON mor.model_id = pmo.model_id
                                                                 JOIN production_lines AS pl ON mor.line_id = pl.line_id
-                                                                WHERE pmo.model_name = :model_name AND pl.line_name = :line_name AND mor.process = :process
+                                                                WHERE pmo.model_name = :model_name AND pl.line_name = :line_name
                                                                 GROUP BY mor.machine_id
                                                             ) AS subquery ON mct.machine_id = subquery.machine_id AND mct.model_id = subquery.model_id
                                                                 {filter_scripts_cycletime}
-                                                            ''', params={"process": process, "model_name": model_name, "line_name": line, "date": f"{year}-{month:02d}-{calendar.monthrange(year, month)[1]}"})      
+                                                            ''', params={ "model_name": model_name, "line_name": line, "date": f"{year}-{month:02d}-01" })      
             downtime_data = self.database_process.query(sql=f'''SELECT MONTH(`Date`) AS month ,SUM(Total_Loss) AS total_loss_time, SUM(Repair_Time) AS total_repair_time, COUNT(*) AS total_records
                                                                     FROM `downtime_report` AS dr
                                                                     WHERE Downtime_Area = :area_name {filter_scripts_dt}
                                                                     AND Line_Name = :line_name
                                                                     GROUP BY month
-                                                                    ORDER BY month ASC;''', params={"area_name": area_name, "month": month, "year": year, "line_name": line, "model_name": model_name, "process": process})
+                                                                    ORDER BY month ASC;''', params={"area_name": area_name, "month": month, "year": year, "line_name": line, "model_name": model_name})
             downtime_data_previous = self.database_process.query(sql=f'''SELECT SUM(Total_Loss) AS total_loss_time, SUM(Repair_Time) AS total_repair_time, COUNT(*) AS total_records
                                                                     FROM `downtime_report` AS dr
                                                                     WHERE Downtime_Area = :area_name {filter_scripts_dt}
-                                                                    AND Line_Name = :line_name AND Current_Model = :model_name;''', params={"area_name": area_name, "month": previous_month, "year": previous_year, "line_name": line, "model_name": model_name, "process": process})       
+                                                                    AND Line_Name = :line_name;''', params={"area_name": area_name, "month": previous_month, "year": previous_year, "line_name": line, "model_name": model_name})       
             OEE_comment = self.database_process.query(sql=f'''SELECT action_id, action_content, action_report_link
                                                                     FROM downtime_actions as dact
                                                                     JOIN downtime_areas as da ON dact.downtime_area_id = da.downtime_area_id
@@ -1281,80 +1315,115 @@ class OEEAppWindow(QtWidgets.QMainWindow):
             return (oee_data, oee_targets, previous_oee_data, cycle_time, downtime_data, downtime_data_previous, downtime_target, OEE_comment, working_time, prev_working_time)
 
         def fetch_data_area():
-            oee_data = self.database_process.query(sql=f'''SELECT ore.area_name, ore.line_name, ore.model_name, ore.process, ore.production_date, ore.operation_hours, ore.planed_time, 
-                                                            ore.OK_qty, ore.NG_qty, ore.Total_Loss, ore.Repair_Time, ore.Available_Time, ore.Availability_percentage, ore.Performance_percentage, 
-                                                            ore.Quality_percentage, ore.OEE_percentage
-                                                    FROM `oee_report` as ore
-                                                    WHERE ore.area_name = :area_name 
-                                                    AND ore.model_name = :model_name 
-                                                    {filter_scripts}
-                                                    AND ore.line_name = :line AND ore.process = :process;''', params={"area_name": area_name, "model_name": model_name, "month": month, "year": year, "line": line, "process": process})
+            oee_data = self.database_process.query(sql=f'''WITH oee_data AS (
+                                                            SELECT ore.area_name, ore.line_name, ore.model_name, ore.process , mct.cycle_time_seconds, {period_query} AS production_month, 
+                                                                SUM(ore.operation_hours) AS total_operation_hours, SUM(ore.planed_time) AS total_planed_time, SUM(ore.OK_qty) AS total_OK_qty,
+                                                                SUM(ore.NG_qty) AS total_NG_qty, SUM(ore.Total_Loss) AS total_Total_Loss, SUM(ore.Repair_Time) AS total_Repair_Time,
+                                                                SUM(ore.Available_Time) AS total_Available_Time
+                                                            FROM `oee_report` as ore
+                                                            JOIN `product_models_oee` as pmo ON ore.model_name = pmo.model_name
+                                                            JOIN `production_lines` as pl ON ore.line_name = pl.line_name
+                                                            JOIN `machine_oee_register` AS mor ON pmo.model_id = mor.model_id AND mor.process = ore.process AND mor.line_id = pl.line_id
+                                                            JOIN machine_cycle_times AS mct ON mct.machine_id = mor.machine_id AND mct.model_id = pmo.model_id AND DATE_ADD(LAST_DAY(mct.create_at), INTERVAL 1 DAY) <= ore.production_date
+                                                            LEFT JOIN machine_cycle_times AS mct2 ON mct2.model_id = pmo.model_id AND mct2.machine_id = mor.machine_id AND DATE_ADD(LAST_DAY(mct2.create_at), INTERVAL 1 DAY) <= ore.production_date AND mct2.create_at > mct.create_at
+                                                            AND mct2.machine_id = mor.machine_id AND mct2.create_at > mct.create_at
+                                                            WHERE mct2.machine_id IS NULL
+                                                            AND ore.area_name = :area_name {filter_scripts}
+                                                            GROUP BY ore.area_name, ore.line_name, ore.model_name, ore.process, mct.cycle_time_seconds, production_month
+                                                        ),
+                                                        add_ideal_time as (
+                                                            SELECT oee_data.area_name, oee_data.line_name, oee_data.model_name, oee_data.process , oee_data.production_month, 
+                                                            oee_data.total_operation_hours, oee_data.total_planed_time, oee_data.total_OK_qty,
+                                                                oee_data.total_NG_qty, oee_data.total_Total_Loss, oee_data.total_Repair_Time, oee_data.cycle_time_seconds, 
+                                                                oee_data.total_Available_Time, (oee_data.cycle_time_seconds * (oee_data.total_OK_qty + oee_data.total_NG_qty)) as ideal_time
+                                                        FROM oee_data
+                                                        ORDER BY oee_data.line_name, oee_data.model_name, oee_data.process )
+                                                        SELECT ait.area_name, ait.production_month,
+                                                            SUM(ait.total_OK_qty), SUM(ait.total_NG_qty), AVG(ait.cycle_time_seconds), SUM(ait.total_planed_time), SUM(ait.total_Total_Loss), SUM(ait.total_Available_Time), SUM(ait.ideal_time),
+                                                            ROUND(SUM(ait.total_Available_Time) / SUM(ait.total_planed_time) , 4) AS area_Availability_percentage,
+                                                            ROUND(SUM(ait.ideal_time) / (SUM(ait.total_Available_Time)*60) , 4) AS area_Performance_percentage,
+                                                            ROUND(SUM(ait.total_OK_qty) / (SUM(ait.total_OK_qty) + SUM(ait.total_NG_qty) ), 4) AS area_Quality_percentage, 
+                                                            ROUND(  
+                                                                    ( SUM(ait.total_Available_Time) / SUM(ait.total_planed_time)) *
+                                                                    ( SUM(ait.ideal_time) / (SUM(ait.total_Available_Time)*60) ) * 
+                                                                    ( SUM(ait.total_OK_qty) / (SUM(ait.total_OK_qty) + SUM(ait.total_NG_qty) ) ) , 4
+                                                            ) AS area_OEE_percentage
+                                                        FROM add_ideal_time as ait
+                                                        GROUP BY ait.area_name, ait.production_month
+                                                        ORDER BY ait.production_month ASC ;''', params={"area_name": area_name, "year": year , "month" : month})
             prev_working_time = self.database_process.query(sql=f'''SELECT SUM(lot.total_machine_operation)*60 - COALESCE(SUM(lot.total_machine_setup_time),0) - COALESCE(SUM(lot.total_machine_break_time),0) AS total_planed_time
-                                                                FROM `line_operation_times_view` as lot
-                                                                JOIN downtime_areas_production_lines as dapl ON lot.line_id = dapl.line_id
-                                                                JOIN downtime_areas as da ON dapl.downtime_area_id = da.downtime_area_id
-                                                                JOIN production_lines as pl ON lot.line_id = pl.line_id
-                                                                WHERE da.downtime_area_name = :area_name AND pl.line_name = :line {filter_scripts_wt};''', params={"area_name": area_name, "month": previous_month, "year": previous_year, "line": line})
-            working_time = self.database_process.query(sql=f''' SELECT  MONTH(operation_date) as month, SUM(lot.total_machine_operation)*60 - COALESCE(SUM(lot.total_machine_setup_time),0) - COALESCE(SUM(lot.total_machine_break_time),0) AS total_planed_time
-                                                                FROM `line_operation_times_view` as lot
-                                                                JOIN downtime_areas_production_lines as dapl ON lot.line_id = dapl.line_id
-                                                                JOIN downtime_areas as da ON dapl.downtime_area_id = da.downtime_area_id
-                                                                JOIN production_lines as pl ON lot.line_id = pl.line_id
-                                                                WHERE da.downtime_area_name = :area_name AND pl.line_name = :line {filter_scripts_wt}
-                                                                GROUP BY month
-                                                                ORDER BY month ASC;''', params={"area_name": area_name, "month": month, "year": year, "line": line})
-            oee_targets = self.database_process.query(sql=f'''SELECT ot.date_created, ot.oee_target 
-                                                                FROM `oee_targets` as ot
-                                                                JOIN `product_models_oee` as pmo ON ot.model_id = pmo.model_id
-                                                                JOIN `production_lines` as pl ON ot.line_id = pl.line_id
-                                                                WHERE pmo.model_name = :model_name
-                                                                AND pl.line_name = :line AND ot.process = :process
-                                                                AND ot.date_created <= :date
+                                                                    FROM `line_operation_times_view` as lot
+                                                                    JOIN downtime_areas_production_lines as dapl ON lot.line_id = dapl.line_id
+                                                                    JOIN downtime_areas as da ON dapl.downtime_area_id = da.downtime_area_id
+                                                                    JOIN production_lines as pl ON lot.line_id = pl.line_id
+                                                                    WHERE da.downtime_area_name = :area_name {filter_scripts_wt} ;''', params={"area_name": area_name, "year": previous_year, "month" : previous_month})
+            working_time = self.database_process.query(sql=f'''SELECT  MONTH(operation_date) as month, SUM(lot.total_machine_operation)*60 - COALESCE(SUM(lot.total_machine_setup_time),0) - COALESCE(SUM(lot.total_machine_break_time),0) AS total_planed_time
+                                                                    FROM `line_operation_times_view` as lot
+                                                                    JOIN downtime_areas_production_lines as dapl ON lot.line_id = dapl.line_id
+                                                                    JOIN downtime_areas as da ON dapl.downtime_area_id = da.downtime_area_id
+                                                                    JOIN production_lines as pl ON lot.line_id = pl.line_id
+                                                                    WHERE da.downtime_area_name = :area_name  {filter_scripts_wt}
+                                                                    GROUP BY month
+                                                                    ORDER BY month ASC; ''', params={"area_name": area_name, "year": year, "month" : month})
+            oee_targets = self.database_process.query(sql=f'''  SELECT ot.date_created, ot.oee_target 
+                                                                FROM oee_targets as ot
+                                                                JOIN downtime_areas as da
+                                                                ON da.downtime_area_id = ot.downtime_area_id
+                                                                WHERE ot.model_id is NULL
+                                                                AND ot.line_id is NULL
+                                                                AND da.downtime_area_name = :area_name AND ot.date_created < :date
                                                                 ORDER BY ot.date_created DESC;''', 
-                                                                params={"model_name": model_name, "line": line, "process": process, "date": f"{year}-{month:02d}-{calendar.monthrange(year, month)[1]}"})
+                                                                params={"area_name": area_name, "date": f"{year}-{month:02d}-01"})
             downtime_target = self.database_process.query(sql=f'''SELECT mmt.created_at ,mmt.mttr_target_value, mmt.mtbf_target_value
-                                                                FROM `mttr_mtbf_targets` as mmt
-                                                                JOIN `production_lines` as pl ON mmt.line_id = pl.line_id
-                                                                WHERE pl.line_name = :line AND mmt.created_at <= :date
-                                                                ORDER BY mmt.created_at DESC;''', params={"line": line, "date": f"{year}-{month:02d}-{calendar.monthrange(year, month)[1]}"})
-            previous_oee_data = self.database_process.query(sql=f'''SELECT ore.area_name, ore.line_name, ore.model_name, ore.process, MONTH(ore.production_date), SUM(ore.planed_time), SUM(ore.`OK_qty`),
-                                                                SUM(`NG_qty`), SUM(`Total_Loss`), SUM(`Repair_Time`), SUM(`Available_Time`), AVG(`Availability_percentage`), AVG(`Performance_percentage`),
-                                                                AVG(`Quality_percentage`), AVG(`OEE_percentage`) 
-                                                                FROM `oee_report` as ore
-                                                                WHERE ore.area_name = :area_name
-                                                                AND ore.model_name = :model_name
-                                                                {filter_scripts}
-                                                                AND ore.line_name = :line AND ore.process = :process
-                                                                GROUP BY ore.area_name, ore.line_name, ore.model_name, ore.process, MONTH(ore.production_date);''',
-                                                            params={"area_name": area_name, "model_name": model_name, "month": previous_month, "year": previous_year, "line": line, "process": process})
-            cycle_time = self.database_process.query(sql=f'''SELECT mct.create_at, mct.cycle_time_seconds
-                                                            FROM machine_cycle_times AS mct
-                                                            JOIN (
-                                                                SELECT pmo.model_id, mor.machine_id
-                                                                FROM machine_oee_register AS mor
-                                                                JOIN product_models_oee AS pmo ON mor.model_id = pmo.model_id
-                                                                JOIN production_lines AS pl ON mor.line_id = pl.line_id
-                                                                WHERE pmo.model_name = :model_name AND pl.line_name = :line_name AND mor.process = :process
-                                                                GROUP BY mor.machine_id
-                                                            ) AS subquery ON mct.machine_id = subquery.machine_id AND mct.model_id = subquery.model_id
-                                                                {filter_scripts_cycletime}
-                                                            ''', params={"process": process, "model_name": model_name, "line_name": line, "date": f"{year}-{month:02d}-{calendar.monthrange(year, month)[1]}"})      
-            downtime_data = self.database_process.query(sql=f'''SELECT MONTH(`Date`) AS month ,SUM(Total_Loss) AS total_loss_time, SUM(Repair_Time) AS total_repair_time, COUNT(*) AS total_records
+                                                                    FROM `mttr_mtbf_targets` as mmt
+                                                                    JOIN downtime_areas as da
+                                                                    ON da.downtime_area_id = mmt.downtime_area_id
+                                                                    WHERE da.downtime_area_name = :area_name AND mmt.line_id is NULL AND mmt.machine_id is NULL AND mmt.created_at < :date
+                                                                    ORDER BY mmt.created_at DESC;''', params={"area_name": area_name, "date": f"{year}-{month:02d}-01"})
+            previous_oee_data = self.database_process.query(sql=f'''    WITH raw_data AS (
+                                                                            SELECT ore.area_name, ore.line_name, ore.model_name, ore.process , mct.cycle_time_seconds AS cycle_time, {period_query} AS production_month, 
+                                                                                SUM(ore.operation_hours) AS total_operation_hours, SUM(ore.planed_time) AS total_planed_time, SUM(ore.OK_qty) AS total_OK_qty,
+                                                                                SUM(ore.NG_qty) AS total_NG_qty, SUM(ore.Total_Loss) AS total_Total_Loss, SUM(ore.Repair_Time) AS total_Repair_Time,
+                                                                                SUM(ore.Available_Time) AS total_Available_Time
+                                                                            FROM `oee_report` as ore
+                                                                            JOIN `product_models_oee` as pmo ON ore.model_name = pmo.model_name
+                                                                            JOIN `production_lines` as pl ON ore.line_name = pl.line_name
+                                                                            JOIN `machine_oee_register` AS mor ON pmo.model_id = mor.model_id AND mor.process = ore.process AND mor.line_id = pl.line_id
+                                                                            JOIN machine_cycle_times AS mct ON mct.machine_id = mor.machine_id AND mct.model_id = pmo.model_id AND DATE_ADD(LAST_DAY(mct.create_at), INTERVAL 1 DAY) <= ore.production_date
+                                                                            LEFT JOIN machine_cycle_times AS mct2 ON mct2.model_id = pmo.model_id AND mct2.machine_id = mor.machine_id AND DATE_ADD(LAST_DAY(mct2.create_at), INTERVAL 1 DAY) <= ore.production_date AND mct2.create_at > mct.create_at
+                                                                            AND mct2.machine_id = mor.machine_id AND mct2.create_at > mct.create_at
+                                                                            WHERE mct2.machine_id IS NULL
+                                                                            AND ore.area_name = :area_name {filter_scripts}
+                                                                            GROUP BY ore.area_name, ore.line_name, ore.model_name, ore.process, mct.cycle_time_seconds, production_month
+                                                                        ),
+                                                                        add_ideal_time AS (
+                                                                            SELECT *, (cycle_time * (total_OK_qty + total_NG_qty)) as ideal_time
+                                                                            FROM raw_data
+                                                                        )
+                                                                        SELECT
+                                                                            ROUND((SUM(ait.total_Available_Time) / SUM(ait.total_planed_time)), 4) AS Availability_percentage,
+                                                                            ROUND(( SUM(ait.ideal_time) / (SUM(ait.total_Available_Time) * 60)), 4) AS Performance_percentage,
+                                                                            ROUND((SUM(ait.total_OK_qty) / SUM(ait.total_OK_qty + ait.total_NG_qty)), 4) AS Quality_percentage,
+                                                                            ROUND(((SUM(ait.total_Available_Time) / SUM(ait.total_planed_time)) *
+                                                                                ( SUM(ait.ideal_time) / (SUM(ait.total_Available_Time) * 60) ) *
+                                                                                    (SUM(ait.total_OK_qty) / SUM(ait.total_OK_qty + ait.total_NG_qty))), 4) AS OEE_percentage
+                                                                        FROM add_ideal_time as ait;''',
+                                                            params={"area_name": area_name, "year": previous_year, "month" :previous_month}).fetchall()
+            cycle_time = None
+            downtime_data = self.database_process.query(sql=f'''    SELECT MONTH(`Date`) AS month ,SUM(Total_Loss) AS total_loss_time, SUM(Repair_Time) AS total_repair_time, COUNT(*) AS total_records
                                                                     FROM `downtime_report` AS dr
                                                                     WHERE Downtime_Area = :area_name {filter_scripts_dt}
-                                                                    AND Line_Name = :line_name
                                                                     GROUP BY month
-                                                                    ORDER BY month ASC;''', params={"area_name": area_name, "month": month, "year": year, "line_name": line, "model_name": model_name, "process": process})
+                                                                    ORDER BY month ASC;''', params={"area_name": area_name, "month": month, "year": year})
             downtime_data_previous = self.database_process.query(sql=f'''SELECT SUM(Total_Loss) AS total_loss_time, SUM(Repair_Time) AS total_repair_time, COUNT(*) AS total_records
                                                                     FROM `downtime_report` AS dr
-                                                                    WHERE Downtime_Area = :area_name {filter_scripts_dt}
-                                                                    AND Line_Name = :line_name AND Current_Model = :model_name;''', params={"area_name": area_name, "month": previous_month, "year": previous_year, "line_name": line, "model_name": model_name, "process": process})       
-            OEE_comment = self.database_process.query(sql=f'''SELECT action_id, action_content, action_report_link
+                                                                    WHERE Downtime_Area = :area_name {filter_scripts_dt};''', params={"area_name": area_name, "month": previous_month, "year": previous_year})       
+            OEE_comment = self.database_process.query(sql=f'''SELECT dact.action_id, dact.action_content, dact.action_report_link
                                                                     FROM downtime_actions as dact
                                                                     JOIN downtime_areas as da ON dact.downtime_area_id = da.downtime_area_id
                                                                     JOIN production_lines as pl ON dact.line_id = pl.line_id
-                                                                    WHERE pl.line_name = :line_name AND da.downtime_area_name = :area_name {filter_scripts_comment} AND action_for = "OEE";''',
-                                                        params={"line_name": line, "area_name": area_name, "for_month": month, "for_year": year})
+                                                                    WHERE da.downtime_area_name = :area_name AND dact.line_id IS NULL {filter_scripts_comment} AND action_for = "OEE";''',
+                                                        params={"area_name": area_name, "for_month": month, "for_year": year})
             return (oee_data, oee_targets, previous_oee_data, cycle_time, downtime_data, downtime_data_previous, downtime_target, OEE_comment, working_time, prev_working_time)
 
         def on_data_fetched(result):
@@ -1449,8 +1518,13 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                 np.divide(numer, denom, out=out, where=denom > 0)  
                 return out
             
-            self.oee_df = pd.DataFrame(oee_data, columns=["area_name", "line_name", "model_name", "process", "production_date", "operation_hours", "planed_time", "OK_qty",
-                                       "NG_qty", "Total_Loss", "Repair_Time", "Available_Time", "Availability_percentage", "Performance_percentage", "Quality_percentage", "OEE_percentage"])
+            if line == "All":
+                oee_columns = ["area_name", "production_date", "OK_qty", "NG_qty", "cycle_time", "planed_time", "Total_Loss", "Available_Time", "Ideal_time" , "Availability_percentage", "Performance_percentage", "Quality_percentage", "OEE_percentage"]
+            else:
+                oee_columns = ["area_name", "line_name", "model_name", "production_date", "operation_hours", "planed_time", "OK_qty",
+                                                            "NG_qty", "Total_Loss", "Repair_Time", "Available_Time","Availability_percentage", "Performance_percentage", "Quality_percentage", "OEE_percentage"]
+            
+            self.oee_df = pd.DataFrame(oee_data, columns=oee_columns)
             self.downtime_df = pd.DataFrame(downtime_data, columns=["date" ,"total_loss_time", "total_repair_time", "total_records"])
             self.working_time_df = pd.DataFrame(working_time_list, columns=["date" , "working_time"])
             self.working_time_df["working_time"] = self.working_time_df["working_time"].astype(float)
@@ -1464,46 +1538,66 @@ class OEEAppWindow(QtWidgets.QMainWindow):
             self.downtime_df[cols] = (
                     self.downtime_df[cols]
                     .astype("float64")
-                    .fillna(0)
-                )
+                    .fillna(0) )
             self.oee_df.fillna({"planed_time": 0, "OK_qty": 0, "NG_qty": 0, "Total_Loss": 0, "Repair_Time": 0, "Available_Time": 0, "Availability_percentage": 0, "Performance_percentage": 0, "Quality_percentage": 0, "OEE_percentage": 0}, inplace=True)
             self.oee_df['production_date'] = pd.to_datetime(self.oee_df['production_date'])
             self.oee_df.sort_values('production_date', inplace=True)
+            cycle_time_series = create_data_month_series(data_list=cycle_time, value_name="cycle_time", year=year) if cycle_time else None
             if not ismonthly:
                 df_temp = self.oee_df.copy()
-                df_temp["production_date"] = (df_temp["production_date"].dt.to_period("M"))
-                group_cols = ["area_name", "line_name", "model_name", "process", "production_date"]
-                monthly_df = (
-                    df_temp.groupby(group_cols, as_index=False)
-                    .agg(
-                        operation_hours=("operation_hours", "sum"),
-                        planed_time=("planed_time", "sum"),
-                        OK_qty=("OK_qty", "sum"),
-                        NG_qty=("NG_qty", "sum"),
-                        Total_Loss=("Total_Loss", "sum"),
-                        Repair_Time=("Repair_Time", "sum"),
-                        Available_Time=("Available_Time", "sum")
-                    )
-                )
                 full_months = pd.period_range( start=f"{year}-01", end=f"{year}-12", freq="M")
-                cycle_time_series = create_data_month_series(data_list=cycle_time, value_name="cycle_time", year=year)
                 oee_target_series = create_data_month_series(data_list=oee_targets_list, value_name="OEE_target", year=year)
-                monthly_df = (
-                    monthly_df
-                    .set_index("production_date")
-                    .reindex(full_months, fill_value=0)
-                    .rename_axis("production_date")
-                    .reset_index()
-                )
-                monthly_df["cycle_time"] = monthly_df["production_date"].map(cycle_time_series)
+                if line != "All":
+                    group_cols = ["area_name", "line_name", "model_name", "production_date"]
+                    df_temp["production_date"] = (df_temp["production_date"].dt.to_period("M"))
+                    monthly_df = (
+                        df_temp.groupby(group_cols, as_index=False)
+                        .agg(
+                            operation_hours=("operation_hours", "sum"),
+                            planed_time=("planed_time", "sum"),
+                            OK_qty=("OK_qty", "sum"),
+                            NG_qty=("NG_qty", "sum"),
+                            Total_Loss=("Total_Loss", "sum"),
+                            Repair_Time=("Repair_Time", "sum"),
+                            Available_Time=("Available_Time", "sum")
+                        )
+                    )
+                    monthly_df = (
+                        monthly_df
+                        .set_index("production_date")
+                        .reindex(full_months, fill_value=0)
+                        .rename_axis("production_date")
+                        .reset_index()
+                    )
+                    monthly_df["cycle_time"] = monthly_df["production_date"].map(cycle_time_series)
+                    op_min = monthly_df["planed_time"].to_numpy(dtype=float)
+                    avail = monthly_df["Available_Time"].to_numpy(dtype=float)
+                    qty_ok = monthly_df["OK_qty"].to_numpy(dtype=float)
+                    qty_ng = monthly_df["NG_qty"].to_numpy(dtype=float)
+                    qty_all = qty_ok + qty_ng
+                    monthly_df["Performance_percentage"] = safe_div(monthly_df["cycle_time"].to_numpy(dtype=float) * qty_all,avail * 60)
+                else:
+                    monthly_df = df_temp
+                    monthly_df["production_date"] = (
+                                                            monthly_df["production_date"].dt.nanosecond
+                                                            .apply(lambda x: pd.Period(f"{year}-{x:02d}", freq="M"))
+                                                        )
+                    monthly_df = (
+                        monthly_df
+                        .set_index("production_date")
+                        .reindex(full_months, fill_value=0)
+                        .rename_axis("production_date")
+                        .reset_index()
+                    )
+                    op_min = monthly_df["planed_time"].to_numpy(dtype=float)
+                    avail = monthly_df["Available_Time"].to_numpy(dtype=float)
+                    qty_ok = monthly_df["OK_qty"].to_numpy(dtype=float)
+                    qty_ng = monthly_df["NG_qty"].to_numpy(dtype=float)
+                    qty_all = qty_ok + qty_ng
+                    ideal_time = monthly_df["Ideal_time"].to_numpy(dtype=float)
+                    monthly_df["Performance_percentage"] = safe_div(ideal_time,avail * 60)
                 monthly_df["OEE_target"] = monthly_df["production_date"].map(oee_target_series)
-                op_min = monthly_df["planed_time"].to_numpy(dtype=float)
-                avail = monthly_df["Available_Time"].to_numpy(dtype=float)
-                qty_ok = monthly_df["OK_qty"].to_numpy(dtype=float)
-                qty_ng = monthly_df["NG_qty"].to_numpy(dtype=float)
-                qty_all = qty_ok + qty_ng
                 monthly_df["Availability_percentage"] = safe_div(avail, op_min)
-                monthly_df["Performance_percentage"] = safe_div(monthly_df["cycle_time"].to_numpy(dtype=float) * qty_all,avail * 60)
                 monthly_df["Quality_percentage"] = safe_div(qty_ok, qty_all)
                 monthly_df["OEE_percentage"] = (
                     monthly_df["Availability_percentage"]
@@ -1525,18 +1619,30 @@ class OEEAppWindow(QtWidgets.QMainWindow):
             total_NG_qty = float(self.oee_df['NG_qty'].sum())
             total_operation_hours = float(self.oee_df['planed_time'].sum())
             total_loss = float(self.oee_df['Total_Loss'].sum())
-            cycle_time_value = float(cycle_time[0][1]) if cycle_time else 0
+            if line != "All":
+                cycle_time_value = float(cycle_time[0][1]) if cycle_time else 0
+                cycle_time_value = cycle_time_series[f"{year}-{month:02d}"] if cycle_time_series is not None else cycle_time_value
+            else:
+                cycle_time_value = float(self.oee_df["cycle_time"].sum() / len(self.oee_df))
+
             total_runtime = float(self.oee_df['Available_Time'].sum())
             total_A_percentage = (total_runtime ) / (total_operation_hours)
             if not ismonthly:
-                ideal_time = self.oee_df["cycle_time"] * (self.oee_df["OK_qty"] + self.oee_df['NG_qty'])
-                total_P_percentage = ideal_time.sum() / (total_runtime*60)
+                if line != "All":
+                    ideal_time = self.oee_df["cycle_time"] * (self.oee_df["OK_qty"] + self.oee_df['NG_qty'])
+                    total_P_percentage = ideal_time.sum() / (total_runtime*60)
+                else:
+                    total_P_percentage = ideal_time.sum() / (total_runtime*60)
             else:
-                total_P_percentage = (
-                    cycle_time_value * (total_OK_qty + total_NG_qty)) / (total_runtime*60)
+                if line != "All":
+                    total_P_percentage = (cycle_time_value * (total_OK_qty + total_NG_qty)) / (total_runtime*60) 
+                else:
+                    ideal_time = float(self.oee_df["Ideal_time"].sum())
+                    total_P_percentage = ideal_time / (total_runtime*60)
             total_Q_percentage = total_OK_qty / (total_OK_qty + total_NG_qty)
             total_OEE = total_A_percentage * total_P_percentage * total_Q_percentage     
             oee_targets = float(oee_targets_list[0][1])
+ 
             def change_value_show(value, is_percentage=False):
                 if is_percentage:
                     return f"{value*100:.1f}%"
@@ -1570,14 +1676,16 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                     chart_widget.setLayout(layout)
                 chart = Progress_DonutChart(target_value=target,
                                    value=value*100, parameter_name=label)
-                layout.addWidget(chart)     
+                layout.addWidget(chart)
+                chart_widget.setToolTip(f"{label}: {value*100:.1f}%")
             draw_circle_chart(total_OEE, oee_targets, "%OEE", self.ui.OEE_value_chart)     
             draw_circle_chart(total_A_percentage, 0, "%A",
                               self.ui.OEE_A_value_chart)
             draw_circle_chart(total_P_percentage, 0, "%P",
                               self.ui.OEE_P_value_chart)
             draw_circle_chart(total_Q_percentage, 0, "%Q",
-                              self.ui.OEE_Q_value_chart)        
+                              self.ui.OEE_Q_value_chart)    
+                
             def make_comparison_html(current: float, previous: float, label: str) -> str:
                 diff = current - previous
                 diff = round(diff, 1)
@@ -1628,32 +1736,31 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                 """
             pre_mttr = None
             pre_mtbf = None
-            if previous_oee_data:
-                self.previous_oee_df = pd.DataFrame(previous_oee_data, columns=["area_name", "line_name", "model_name", "process", "month", "planed_time",
-                                                    "OK_qty", "NG_qty", "Total_Loss", "Repair_Time", "Available_Time", "Availability_percentage", "Performance_percentage", "Quality_percentage", "OEE_percentage"])
-                pre_total_OK_qty = float(self.previous_oee_df['OK_qty'].sum())
-                pre_total_NG_qty = float(self.previous_oee_df['NG_qty'].sum())
-                pre_total_operation_hours = float(
-                    self.previous_oee_df['planed_time'].sum())
-                if len(cycle_time) > 1:
-                    m1 = (cycle_time[0][0].year, cycle_time[0][0].month)
-                    m2 = (cycle_time[1][0].year, cycle_time[1][0].month)
-                    if m1 >= (previous_year, previous_month) and m2 < (previous_year, previous_month):
-                        pre_cycle_time = float(cycle_time[1][1])
-                    else:
-                        pre_cycle_time = cycle_time_value
+            try:
+                if line != "All":
+                    self.previous_oee_df = pd.DataFrame(previous_oee_data, columns=["area_name", "line_name", "model_name", "month", "planed_time",
+                                                        "OK_qty", "NG_qty", "Total_Loss", "Repair_Time", "Available_Time" ])
+                    pre_total_OK_qty = float(self.previous_oee_df['OK_qty'].sum())
+                    pre_total_NG_qty = float(self.previous_oee_df['NG_qty'].sum())
+                    pre_total_operation_hours = float(
+                        self.previous_oee_df['planed_time'].sum())
+
+                    pre_cycle_time = cycle_time_series[f"{previous_year}-{previous_month:02d}"] if cycle_time_series is not None else 0
+                    pre_total_runtime = float(
+                        self.previous_oee_df['Available_Time'].sum())
+                    pre_total_A_percentage = pre_total_runtime / \
+                        (pre_total_operation_hours)
+                    pre_total_P_percentage = (
+                        pre_cycle_time * (pre_total_OK_qty + pre_total_NG_qty)) / (pre_total_runtime*60)
+                    pre_total_Q_percentage = pre_total_OK_qty / \
+                        (pre_total_OK_qty + pre_total_NG_qty)
+                    pre_total_OEE = pre_total_A_percentage * \
+                        pre_total_P_percentage * pre_total_Q_percentage
                 else:
-                    pre_cycle_time = cycle_time_value
-                pre_total_runtime = float(
-                    self.previous_oee_df['Available_Time'].sum())
-                pre_total_A_percentage = pre_total_runtime / \
-                    (pre_total_operation_hours)
-                pre_total_P_percentage = (
-                    pre_cycle_time * (pre_total_OK_qty + pre_total_NG_qty)) / (pre_total_runtime*60)
-                pre_total_Q_percentage = pre_total_OK_qty / \
-                    (pre_total_OK_qty + pre_total_NG_qty)
-                pre_total_OEE = pre_total_A_percentage * \
-                    pre_total_P_percentage * pre_total_Q_percentage
+                    pre_total_A_percentage = float(previous_oee_data[0][0]) 
+                    pre_total_P_percentage = float(previous_oee_data[0][1])
+                    pre_total_Q_percentage = float(previous_oee_data[0][2])
+                    pre_total_OEE = float(previous_oee_data[0][3])
                 pre_mttr = (self.downtime_df_previous.loc[0, "total_repair_time"] / self.downtime_df_previous.loc[0, "total_records"]) if self.downtime_df_previous.loc[0, "total_records"] > 0 else self.downtime_df_previous.loc[0, "total_repair_time"]
                 pre_mtbf = ((prev_working_time - float(self.downtime_df_previous.loc[0, "total_loss_time"])) / float(self.downtime_df_previous.loc[0, "total_records"])) if self.downtime_df_previous.loc[0, "total_records"] > 0 else (prev_working_time - float(self.downtime_df_previous.loc[0, "total_loss_time"]))
                 self.ui.pre_OEE_lbl.setText(make_comparison_html(
@@ -1664,11 +1771,17 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                     total_P_percentage*100, pre_total_P_percentage*100, "P"))
                 self.ui.pre_Q_lbl.setText(make_comparison_html(
                     total_Q_percentage*100, pre_total_Q_percentage*100, "Q"))
-            else:
+            except:
                 self.ui.pre_OEE_lbl.setText("No previous data")
                 self.ui.pre_A_lbl.setText("No previous data")
                 self.ui.pre_P_lbl.setText("No previous data")
-                self.ui.pre_Q_lbl.setText("No previous data")    
+                self.ui.pre_Q_lbl.setText("No previous data")
+                pre_total_OEE = 0
+                pre_total_A_percentage = 0
+                pre_total_P_percentage = 0
+                pre_total_Q_percentage = 0
+
+
             class DateAxisItem(pg.AxisItem):
                     def tickValues(self, minVal, maxVal, size):
                         step = 86400 * 3
@@ -2023,25 +2136,11 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                     column_chart.setBackground('w')
                     column_chart.hideButtons()
                     column_chart.setLabel('left', '<b>Net Time (mins)</b>', color='#8676DD', size='10pt')
-                else:
-                    year = df["production_date"].dt.year.mode()[0]
-                    df["month"] = df["production_date"].dt.to_period("M")
-                    df_grouped = (df.groupby(["month"])
-                                    .agg(
-                                        {"operation_hours": "sum",
-                                        "OK_qty": "sum",
-                                        "NG_qty": "sum",
-                                        "Total_Loss": "sum",
-                                         "Repair_Time": "sum",
-                                         "Available_Time": "sum"}))
-                    full_months = pd.period_range(start=f"{year}-01", end=f"{year}-12", freq="M")
-                    df_grouped = df_grouped.reindex(full_months, fill_value=0)
-                    df_grouped.index.name = "month"
-                    df_grouped.reset_index(inplace=True)                           
-                    x = np.arange(len(df_grouped)).astype(float)      
-                    month_labels = df_grouped["month"].dt.strftime("%b").tolist() 
-                    avail_time = df_grouped["Available_Time"].values.astype(float)
-                    output     = df_grouped["OK_qty"].values.astype(float)                
+                else:                      
+                    x = np.arange(len(df)).astype(float)      
+                    month_labels = df["production_date"].dt.strftime("%b").tolist() 
+                    avail_time = df["Available_Time"].values.astype(float)
+                    output     = df["OK_qty"].values.astype(float)                
                     column_chart = pg.PlotWidget()
                     column_chart.getAxis('bottom').setTicks([list(zip(x, month_labels))])
                     column_chart.setBackground('w')
@@ -2277,7 +2376,7 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                                                                                                                                                                                                 "OEE_comment_id": self.OEE_comment_id,
                                                                                                                                                                                                 "area_name": self.oee_df.loc[0, 'area_name'],
                                                                                                                                                                                                 "select_category" : "line_name",
-                                                                                                                                                                                                "line_name": self.oee_df.loc[0, 'line_name'],
+                                                                                                                                                                                                "line_name": self.oee_df.loc[0, 'line_name'] if "line_name" in self.oee_df.columns else None,
                                                                                                                                                                                                 "select_category_sql": "(SELECT line_id FROM production_lines WHERE line_name = :line_name)",
                                                                                                                                                                                                 "for_month": self.ui.OEE_period_edit.date().month(),
                                                                                                                                                                                                 "for_year": self.ui.OEE_period_edit.date().year(),
@@ -2304,7 +2403,10 @@ class OEEAppWindow(QtWidgets.QMainWindow):
             if hasattr(self, 'OEE_dashboard_worker') and self.OEE_dashboard_worker.isRunning():
                 self.spinner.stop()
                 return
-            self.OEE_dashboard_worker = WorkerThread(fetch_data)
+            if line != "All":
+                self.OEE_dashboard_worker = WorkerThread(fetch_data)
+            else:
+                self.OEE_dashboard_worker = WorkerThread(fetch_data_area)
             self.OEE_dashboard_worker.finished.connect(lambda res: on_data_fetched(res))
             self.OEE_dashboard_worker.start()
         except Exception as e:
@@ -2316,7 +2418,6 @@ class OEEAppWindow(QtWidgets.QMainWindow):
     def OEE_load_filter(self):
         try:
             line = self.ui.OEE_line_cbb.currentText()
-            process = self.ui.OEE_process_cbb.currentText()
             model = self.ui.OEE_model_cbb.currentText()
             area = self.ui.OEE_area_cbb.currentText()
             if self.ui.OEE_month_radio.isChecked():
@@ -2325,20 +2426,18 @@ class OEEAppWindow(QtWidgets.QMainWindow):
             if self.ui.OEE_year_radio.isChecked():
                 month = 0
                 year = int(self.ui.OEE_year_edit.currentText())
-                
-            self.refesh_OEE_page(area, model, month, year, line, process)
+            self.refesh_OEE_page(area, model, month, year, line)
         except Exception as e:
             QtWidgets.QMessageBox.critical(
                 self, "Error", f"Failed to load OEE filters: {e}")
     
     @QtCore.pyqtSlot()
-    def OEE_filter_changing(self,change_object,area_cbb = None, model_cbb = None, line_cbb = None , process_cbb = None , period_cbb = None, clicked = True):
+    def OEE_filter_changing(self,change_object,area_cbb = None, model_cbb = None, line_cbb = None  , period_cbb = None, clicked = True):
         try:
             widgets = [
                 area_cbb,
                 line_cbb,
                 model_cbb,
-                process_cbb,
                 period_cbb,
                 self.ui.OEE_year_edit,
                 self.ui.OEE_month_radio,
@@ -2346,9 +2445,9 @@ class OEEAppWindow(QtWidgets.QMainWindow):
             ]
             blockers = [QtCore.QSignalBlocker(w) for w in widgets if w is not None]
             if self.ui.OEE_stacked_widget.currentWidget() == self.ui.OEE_Dashboard_page:
+                line_list = ["All"]
                 if change_object == "overview_mode":
                     self.ui.frame_180.setHidden(True)
-                    self.ui.OEE_load_filter_btn.setHidden(True)
                     self.ui.OEE_dashboard_view_stacked_widget.setCurrentWidget(self.ui.OEE_over_view_page)
                     area_name = area_cbb.currentText()
                     if self.ui.OEE_month_radio.isChecked():
@@ -2361,7 +2460,6 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                     return
                 elif change_object == "detail_mode":
                     self.ui.frame_180.setHidden(False)
-                    self.ui.OEE_load_filter_btn.setHidden(False)
                     self.ui.OEE_dashboard_view_stacked_widget.setCurrentWidget(self.ui.OEE_detail_view_page)
                     if clicked != True:
                         return
@@ -2372,12 +2470,10 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                         month = period_cbb.date().month()
                         year = period_cbb.date().year()
                         self.ui.OEE_period_edit.setHidden(False)
-                        filter_script_area = f" AND MONTH(po.production_date) = {month} AND YEAR(po.production_date) = {year}"
                     else:
                         self.ui.OEE_year_edit.setHidden(False)
                         year = self.ui.OEE_year_edit.currentText()
                         self.ui.OEE_period_edit.hide()
-                        filter_script_area = f" AND YEAR(po.production_date) = {year}"
                 else:
                     if self.ui.OEE_month_radio.isChecked():
                         self.ui.OEE_year_edit.hide()
@@ -2392,74 +2488,47 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                         self.OEE_overview_dashboard(area_cbb.currentText(), 0, year)
                     return
             else:
-                month = period_cbb.date().month()
-                year = period_cbb.date().year()
-                filter_script_area = f" AND MONTH(po.production_date) = {month} AND YEAR(po.production_date) = {year}"
-            if change_object == "area" or change_object == "period":
+                line_list = []
+            if change_object == "area" or change_object == "detail_mode":
                 line_cbb.clear()
                 model_cbb.clear()
-                process_cbb.clear()
                 area_name = area_cbb.currentText()
                 lines = self.database_process.query(sql=f'''SELECT DISTINCT pl.line_name
                                                                 FROM `production_lines` as pl
                                                                 JOIN `production_output` as po ON pl.line_id = po.line_id
                                                                 JOIN `product_models_oee` as pmo ON po.model_name = pmo.model_name
                                                                 JOIN `downtime_areas` as da ON pmo.department_id = da.department_id
-                                                                WHERE da.downtime_area_name = :area_name AND po.OK_qty > 100  {filter_script_area}
+                                                                WHERE da.downtime_area_name = :area_name AND po.OK_qty > 100
                                                                 ORDER BY pl.line_name ASC;''', params={"area_name": area_name})
-                OEE_model = self.database_process.query(sql=f'''SELECT DISTINCT pmo.model_name 
-                                                                FROM `product_models_oee` as pmo
-                                                                JOIN `production_output` as po ON pmo.model_name = po.model_name
-                                                                JOIN `production_lines` as pl ON po.line_id = pl.line_id
-                                                                WHERE pl.line_name = :line_name  {filter_script_area};''', params={"line_name": lines[0][0]})
-                process = self.database_process.query(sql=f'''SELECT DISTINCT mor.process 
-                                                                FROM `machine_OEE_register` as mor
-                                                                JOIN `machines` as m ON mor.machine_id = m.machine_id
-                                                                JOIN `production_lines` as pl ON m.line_id = pl.line_id
-                                                                JOIN `product_models_oee` as pmo ON mor.model_id = pmo.model_id
-                                                                WHERE pl.line_name = :line_name AND pmo.model_name = :model_name;''', params={"line_name": lines[0][0], "model_name": OEE_model[0][0]})
-                line_cbb.addItems(["All"] + [line[0] for line in lines])
-                model_cbb.addItems([model[0] for model in OEE_model])
-                process_cbb.addItems([p[0] for p in process])
+                if len(line_list) == 0:  
+                    OEE_model = self.database_process.query(sql=f'''SELECT DISTINCT pmo.model_name 
+                                                                    FROM `product_models_oee` as pmo
+                                                                    JOIN `production_output` as po ON pmo.model_name = po.model_name
+                                                                    JOIN `production_lines` as pl ON po.line_id = pl.line_id
+                                                                    WHERE pl.line_name = :line_name;''', params={"line_name": lines[0][0]})
+                    model_cbb.addItems([model[0] for model in OEE_model])
+                else:
+                    model_cbb.addItems(["All"])
+                line_cbb.addItems(line_list + [line[0] for line in lines])
             elif change_object == "line":
                 model_cbb.clear()
-                process_cbb.clear()
                 line_name = line_cbb.currentText()
                 if line_name == "All":
-                    return
-                OEE_model = self.database_process.query(sql=f'''SELECT DISTINCT pmo.model_name 
-                                                                                FROM `product_models_oee` as pmo
-                                                                                JOIN `production_output` as po ON pmo.model_name = po.model_name
-                                                                                JOIN `production_lines` as pl ON po.line_id = pl.line_id
-                                                                                WHERE pl.line_name = :line_name  {filter_script_area};''', params={"line_name": line_name})
-                if not OEE_model:
-                    return
-                process = self.database_process.query(sql='''SELECT DISTINCT mor.process 
-                                                                FROM `machine_OEE_register` as mor
-                                                                JOIN `machines` as m ON mor.machine_id = m.machine_id
-                                                                JOIN `production_lines` as pl ON m.line_id = pl.line_id
-                                                                JOIN `product_models_oee` as pmo ON mor.model_id = pmo.model_id
-                                                                WHERE pl.line_name = :line_name AND pmo.model_name = :model_name;''', params={"line_name": line_name, "model_name": OEE_model[0][0]})
-                model_cbb.addItems([model[0] for model in OEE_model])
-                process_cbb.addItems([p[0] for p in process])
-            elif change_object == "model":
-                line_name = line_cbb.currentText()
-                if line_name == "All":
-                    return
-                model_name = model_cbb.currentText()
-                process = self.database_process.query(sql='''SELECT DISTINCT mor.process 
-                                                                FROM `machine_OEE_register` as mor
-                                                                JOIN `machines` as m ON mor.machine_id = m.machine_id
-                                                                JOIN `production_lines` as pl ON m.line_id = pl.line_id
-                                                                JOIN `product_models_oee` as pmo ON mor.model_id = pmo.model_id
-                                                                WHERE pl.line_name = :line_name AND pmo.model_name = :model_name;''', params={"line_name": line_name, "model_name": model_name})
-                process_cbb.clear()
-                if process:
-                    process_cbb.addItems([p[0] for p in process])
+                    model_cbb.addItem("All")
+                else:
+                    OEE_model = self.database_process.query(sql=f'''SELECT DISTINCT pmo.model_name 
+                                                                    FROM `product_models_oee` as pmo
+                                                                    JOIN `production_output` as po ON pmo.model_name = po.model_name
+                                                                    JOIN `production_lines` as pl ON po.line_id = pl.line_id
+                                                                    WHERE pl.line_name = :line_name;''', params={"line_name": line_name})
+                    if not OEE_model:
+                        return
+                    model_cbb.addItems([model[0] for model in OEE_model])
+            if self.ui.OEE_dashboard_view_stacked_widget.currentWidget() == self.ui.OEE_detail_view_page:
+                self.OEE_load_filter()
         except Exception as e:
             pass
-            # QtWidgets.QMessageBox.critical(
-            #     self, "Error", f"Failed to apply OEE filters: {e}")
+            print(e)
     
     def extract_content(self, text_edit):
         result = []
@@ -2638,7 +2707,7 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                 sql="SELECT downtime_area_name FROM downtime_areas;")
             self.ui.OEE_Data_Area_cbb.addItems([area[0] for area in areas])
             self.ui.OEE_Data_period_edit.setDate(QtCore.QDate.currentDate().addMonths(-1))
-            self.OEE_filter_changing(change_object="period", area_cbb=self.ui.OEE_Data_Area_cbb, model_cbb=self.ui.OEE_Data_Model_cbb, line_cbb=self.ui.OEE_Data_Line_cbb, process_cbb=self.ui.OEE_Data_Process_cbb, period_cbb=self.ui.OEE_Data_period_edit)
+            self.OEE_filter_changing(change_object="area", area_cbb=self.ui.OEE_Data_Area_cbb, model_cbb=self.ui.OEE_Data_Model_cbb, line_cbb=self.ui.OEE_Data_Line_cbb, period_cbb=self.ui.OEE_Data_period_edit)
             headers = ["Area", "Line", "Model", "Process", "Production\nDate", "Working Shift\n(hours)", "Break Time\n(mins)", "Setup Time\n(mins)", "Planed Time\n(mins)" , "Total Loss\n(mins)", "Available\nTime\n(mins)", "FGs Output\n(pcs)", "Defect\n(pcs)", "Availability\n(%)", "Performance\n(%)", "Quality\n(%)", "OEE\n(%)"]
             self.OEE_Data_model = QtGui.QStandardItemModel(0, len(headers))
             self.OEE_Data_model.setHorizontalHeaderLabels(headers)
@@ -2666,10 +2735,10 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                                 month: self.update_date_from_calendar(year, month, self.ui.OEE_Data_period_edit))
             self.safe_connect(self.ui.OEE_Data_Load_btn.clicked, self.OEE_detail_data)
             self.safe_connect(self.ui.OEE_Data_Other_btn.clicked, lambda: self.Load_OEE_Data_Other())
-            self.safe_connect(self.ui.OEE_Data_period_edit.dateChanged, lambda: self.OEE_filter_changing(change_object="period", area_cbb=self.ui.OEE_Data_Area_cbb, model_cbb=self.ui.OEE_Data_Model_cbb, line_cbb=self.ui.OEE_Data_Line_cbb, process_cbb=self.ui.OEE_Data_Process_cbb , period_cbb=self.ui.OEE_Data_period_edit))
-            self.safe_connect(self.ui.OEE_Data_Area_cbb.currentIndexChanged, lambda: self.OEE_filter_changing(change_object="area", area_cbb=self.ui.OEE_Data_Area_cbb, model_cbb=self.ui.OEE_Data_Model_cbb, line_cbb=self.ui.OEE_Data_Line_cbb, process_cbb=self.ui.OEE_Data_Process_cbb, period_cbb=self.ui.OEE_Data_period_edit))
-            self.safe_connect(self.ui.OEE_Data_Model_cbb.currentIndexChanged, lambda: self.OEE_filter_changing(change_object="model", area_cbb=self.ui.OEE_Data_Area_cbb, model_cbb=self.ui.OEE_Data_Model_cbb, line_cbb=self.ui.OEE_Data_Line_cbb, process_cbb=self.ui.OEE_Data_Process_cbb, period_cbb=self.ui.OEE_Data_period_edit))
-            self.safe_connect(self.ui.OEE_Data_Line_cbb.currentIndexChanged, lambda: self.OEE_filter_changing(change_object="line", area_cbb=self.ui.OEE_Data_Area_cbb, model_cbb=self.ui.OEE_Data_Model_cbb, line_cbb=self.ui.OEE_Data_Line_cbb, process_cbb=self.ui.OEE_Data_Process_cbb, period_cbb=self.ui.OEE_Data_period_edit))
+            self.safe_connect(self.ui.OEE_Data_period_edit.dateChanged, lambda: self.OEE_filter_changing(change_object="period", area_cbb=self.ui.OEE_Data_Area_cbb, model_cbb=self.ui.OEE_Data_Model_cbb, line_cbb=self.ui.OEE_Data_Line_cbb, period_cbb=self.ui.OEE_Data_period_edit))
+            self.safe_connect(self.ui.OEE_Data_Area_cbb.currentIndexChanged, lambda: self.OEE_filter_changing(change_object="area", area_cbb=self.ui.OEE_Data_Area_cbb, model_cbb=self.ui.OEE_Data_Model_cbb, line_cbb=self.ui.OEE_Data_Line_cbb, period_cbb=self.ui.OEE_Data_period_edit))
+            self.safe_connect(self.ui.OEE_Data_Model_cbb.currentIndexChanged, lambda: self.OEE_filter_changing(change_object="model", area_cbb=self.ui.OEE_Data_Area_cbb, model_cbb=self.ui.OEE_Data_Model_cbb, line_cbb=self.ui.OEE_Data_Line_cbb, period_cbb=self.ui.OEE_Data_period_edit))
+            self.safe_connect(self.ui.OEE_Data_Line_cbb.currentIndexChanged, lambda: self.OEE_filter_changing(change_object="line", area_cbb=self.ui.OEE_Data_Area_cbb, model_cbb=self.ui.OEE_Data_Model_cbb, line_cbb=self.ui.OEE_Data_Line_cbb, period_cbb=self.ui.OEE_Data_period_edit))
         except Exception as e:
             QtWidgets.QMessageBox.critical(
                 self, "Error", f"Failed to load OEE detail page: {e}")
@@ -2680,7 +2749,6 @@ class OEEAppWindow(QtWidgets.QMainWindow):
             area_name = self.ui.OEE_Data_Area_cbb.currentText()
             model_name = self.ui.OEE_Data_Model_cbb.currentText()
             line = self.ui.OEE_Data_Line_cbb.currentText()
-            process = self.ui.OEE_Data_Process_cbb.currentText()
             month = self.ui.OEE_Data_period_edit.date().month()
             year = self.ui.OEE_Data_period_edit.date().year()
             oee_data = self.database_process.query(sql=f'''SELECT * FROM `oee_report`
@@ -2688,25 +2756,30 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                                                     AND model_name = :model_name 
                                                     AND MONTH(production_date) = :month
                                                     AND YEAR(production_date) = :year
-                                                    AND line_name = :line AND process = :process;''', params={"area_name": area_name, "model_name": model_name, "month": month, "year": year, "line": line, "process": process})
+                                                    AND line_name = :line;''', params={"area_name": area_name, "model_name": model_name, "month": month, "year": year, "line": line})
             oee_targets = self.database_process.query(sql=f'''SELECT availability_target, performance_target, quality_target, oee_target 
                                                                 FROM `oee_targets` as ot
                                                                 JOIN `product_models_oee` as pmo ON ot.model_id = pmo.model_id
                                                                 JOIN `production_lines` as pl ON ot.line_id = pl.line_id
                                                                 WHERE pmo.model_name = :model_name
-                                                                AND pl.line_name = :line AND ot.process = :process
+                                                                AND pl.line_name = :line
                                                                 AND ot.date_created <= :date
                                                                 ORDER BY ot.date_created DESC
-                                                                LIMIT 1;''', params={ "model_name": model_name, "line": line, "process": process, "date": f"{year}-{month:02d}-{calendar.monthrange(year, month)[1]}"})
+                                                                LIMIT 1;''', params={ "model_name": model_name, "line": line, "date": f"{year}-{month:02d}-{calendar.monthrange(year, month)[1]}"})
             cycle_time = self.database_process.query(sql='''SELECT mct.create_at, mct.cycle_time_seconds , m.machine_code
                                                                 FROM machine_cycle_times AS mct
                                                                 JOIN product_models_oee AS pmo ON mct.model_id = pmo.model_id
                                                                 JOIN machine_oee_register AS mor ON pmo.model_id = mor.model_id
                                                                 JOIN production_lines AS pl ON mor.line_id = pl.line_id
                                                                 JOIN machines AS m ON mor.machine_id = m.machine_id
-                                                                WHERE mor.process = :process AND pmo.model_name = :model_name AND pl.line_name = :line_name AND mct.create_at <= :date
+                                                                WHERE pmo.model_name = :model_name AND pl.line_name = :line_name AND mct.create_at <= :date
                                                                 ORDER BY mct.create_at DESC LIMIT 1;
-                                                            ''', params={"process": process, "model_name": model_name, "line_name": line, "date": f"{year}-{month:02d}-{calendar.monthrange(year, month)[1]}"})
+                                                            ''', params={"model_name": model_name, "line_name": line, "date": f"{year}-{month:02d}-01"})
+            if not oee_data:
+                QtWidgets.QMessageBox.information(
+                    self, "Information", "No OEE data found for the selected filters.")
+                self.OEE_Data_model.removeRows(0, self.OEE_Data_model.rowCount())
+                return
             self.OEE_data_frame = pd.DataFrame(oee_data, columns=["area_name", "line_name", "model_name", "process", "production_date", "working_shift_hours","break_time", "setup_time", "planed_time", "fgs_output_pcs", "defect_pcs", "total_loss_mins", "repair_time_mins", "available_time_mins", "availability_percentage", "performance_percentage", "quality_percentage", "oee_percentage"])
             self.OEE_data_frame.drop(columns=["repair_time_mins"], inplace=True)
             col = self.OEE_data_frame.pop("total_loss_mins")
@@ -2729,7 +2802,7 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                 self.cycle_time_value * (total_OK_qty + total_NG_qty)) / (total_runtime*60)
             total_Q_percentage = total_OK_qty / (total_OK_qty + total_NG_qty)
             total_OEE = total_A_percentage * total_P_percentage * total_Q_percentage
-            item0 = QtGui.QStandardItem(self.change_time_format(self.cycle_time_value, 's')['s'] + " secs")
+            item0 = QtGui.QStandardItem(f"{self.cycle_time_value:.2f} secs")
             item0.setTextAlignment(QtCore.Qt.AlignCenter)
             self.OEE_Data_summary_model.setItem(0, 1, item0)
             item1 = QtGui.QStandardItem(f"{total_A_percentage*100:.2f} %")
@@ -2752,9 +2825,6 @@ class OEEAppWindow(QtWidgets.QMainWindow):
             if total_OEE*100 < oee_targets[0][3]:
                 item4.setForeground(QtGui.QColor(255, 0, 0))
             self.OEE_Data_summary_model.setItem(4, 1, item4)
-            # mttr = total_loss / downtime_count[0][0] if downtime_count[0][0] > 0 else 0
-            # mtbf = total_runtime / downtime_count[0][0] if downtime_count[0][0] > 0 else 0
-
         except Exception as e:
             QtWidgets.QMessageBox.critical(
                 self, "Error", f"Failed to load OEE detail data: {e}")
@@ -2837,7 +2907,7 @@ class OEEAppWindow(QtWidgets.QMainWindow):
             self.load_bottleneck_area()
         except Exception as e:
             QtWidgets.QMessageBox.critical(self, "Error", f"Failed to load data: {e}")
-        self.safe_connect(self.ui.botneck_area_cbb.currentTextChanged, lambda: self.load_bottleneck_line())
+        self.safe_connect(self.ui.botneck_area_cbb.currentTextChanged, lambda current_area: self.load_bottleneck_line(current_area))
         self.safe_connect(self.ui.botneck_line_cbb.currentTextChanged, lambda current_line: self.load_bottleneck_model(current_line))
         self.safe_connect(self.ui.botneck_model_cbb.currentTextChanged, lambda: self.Bottleneck_analysis_dashboard())
 
@@ -2846,7 +2916,7 @@ class OEEAppWindow(QtWidgets.QMainWindow):
             sql='''
                 SELECT DISTINCT downtime_area_name
                 FROM bottleneck_report_view
-                ORDER BY downtime_area_name;
+                ORDER BY downtime_area_name DESC;
             '''
         )
         combo = self.ui.botneck_area_cbb
@@ -3154,7 +3224,6 @@ class OEEAppWindow(QtWidgets.QMainWindow):
 
         def draw_capacity_ranking_column_chart(df,target_widget):
             remove_chart_items(target_widget)
-            layout = target_widget.layout()
             if df.empty:
                 return 
             capacitys = (
@@ -3173,6 +3242,10 @@ class OEEAppWindow(QtWidgets.QMainWindow):
             )
 
         def on_data_fetched(data):
+            self.ui.botneck_process_value.clear()
+            self.ui.botneck_keyprocess_value.clear()
+            self.ui.botneck_value.clear()
+            self.ui.botneck_capacity_value.clear()
             if not data:
                 QtWidgets.QMessageBox.information(
                     self, "No data", "No data found for the selected area, line and model.")
@@ -3184,10 +3257,12 @@ class OEEAppWindow(QtWidgets.QMainWindow):
             process_count = len(bottleneck_report_df)
             self.ui.botneck_process_value.setText(f"{process_count}")
             if not key_df.empty:
-                key_process = key_df["process_name"].tolist()[0]
-                key_process_capacity = key_df["process_capacity_per_hour"].tolist()[0]
+                key_process_list = key_df["process_name"].tolist()
+                if len(key_process_list) > 1:
+                    key_process = ",\n".join(key_process_list)
+                else:
+                    key_process = key_process_list[0]
                 self.ui.botneck_keyprocess_value.setText(f"{key_process}")
-                self.ui.botneck_keyprocess_capacity_value.setText(f"{key_process_capacity} pcs/h")
             if not bottleneck_df.empty:
                 bottleneck_process = bottleneck_df["process_name"].tolist()[0]
                 bottleneck_process_capacity = bottleneck_df["process_capacity_per_hour"].tolist()[0]
@@ -4883,7 +4958,6 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                 self.take_code_and_page = []
                 self.scan_result_list = self.scan_QRcode.scanning_oneFile(
                     paths[0])
-                print(self.scan_result_list)
                 for idx, item in enumerate(self.scan_result_list):
                     if item == "NA":
                         continue
@@ -5550,13 +5624,12 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                                 item = self.ui.Detail_plan_table.item(
                                     row, col - 3 - index)
                                 item.setFlags(item.flags() & ~
-                                              QtCore.Qt.ItemIsEditable)
+                                            QtCore.Qt.ItemIsEditable)
                             continue
                         self.ui.Detail_plan_table.setItem(row, col - 3, item)
             if sort_by or order_by != "line_q1":
-                month = int(order_by_dict[self.ui.Month_cbb_DP.currentText()][1]) + 1
+                month = int(order_by_dict[self.ui.Month_cbb_DP.currentText()][1])
                 target_col = week_column_map[month]
-
                 self.ui.Detail_plan_table.scrollToItem(
                     self.ui.Detail_plan_table.item(0, target_col),
                     QtWidgets.QAbstractItemView.PositionAtCenter
@@ -5568,7 +5641,7 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                 )
         except Exception as e:
             QtWidgets.QMessageBox.critical(
-                self, "Error", f"Failed to load data: {e}")
+                self, "Error", f"Failed to load data Detail Plan: {e}")
         self.ui.Detail_plan_table.itemChanged.connect(
             lambda item: self.on_item_in_Detail_plan_table_change(item=item))
 
@@ -5921,13 +5994,13 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                                                              spv.min_stock, spv.max_stock, spv.stock_status, spv.outstanding_orders, spv.image_link'''
                 header = ["Spare part", "Area", "Unit\nprice", "Unit", "Lead\ntime", "Part\ntype","Safety\nstock", "Current\nstock", 
                         "Min\nstock", "Max\nstock", "Stock\nstatus", "Outstanding\norders" ]
-            elif view_type == "master":
+            else:
                 columns = ["part_code", "part_name", "area", "unit_price", "currency", "po_unit", "vendor_name", "lead_time", "downtime_impact", "alternative", "total_score", "priority_level",
-                           "daily_usage", "order_cycle", "safety_stock", "current_stock", "min_stock", "max_stock", "stock_status", "outstanding_orders", "image_link"]
+                           "daily_usage", "order_cycle", "safety_stock", "min_stock", "max_stock", "image_link"]
                 script_select_column = '''spv.part_code, spv.part_name, spv.area, spv.unit_price, spv.currency, spv.po_unit, spv.vendor_name, spv.lead_time, spv.downtime_impact, spv.alternative, spv.total_score, spv.priority_level, 
-                                        spv.daily_usage, spv.order_cycle, spv.safety_stock, spv.current_stock, spv.min_stock, spv.max_stock, spv.stock_status, spv.outstanding_orders, spv.image_link'''
-                header = ["Spare part", "Area", "Unit\nprice", "Unit", "Vendor", "Lead\ntime", "Downtime\nimpact", "Alternative", "Score", "Part\ntype", "Daily\nusage", "Order\ncycle", "Safety\nstock", "Current\nstock", 
-                       "Min\nstock", "Max\nstock", "Stock\nstatus" , "Outstanding\norders"]
+                                        spv.daily_usage, spv.order_cycle, spv.safety_stock, spv.min_stock, spv.max_stock, spv.image_link'''
+                header = ["Spare part", "Area", "Unit\nprice", "Unit", "Vendor", "Lead\ntime", "Downtime\nimpact", "Alternative", "Score", "Part\ntype", "Daily\nusage", "Days Per\nPCS","Order\ncycle", "Safety\nstock",
+                       "Min stock\n(Calculation)", "Max stock\n(Calculation)","Min stock\n(Round up)", "Max stock\n(Round up)"]
             result = self.database_process.query(f'''SELECT {script_select_column}
                                                     FROM `spare_part_report_view` as spv
                                                     ORDER BY spv.stock_status DESC;''')
@@ -5938,10 +6011,13 @@ class OEEAppWindow(QtWidgets.QMainWindow):
             spare_part_detail_df.drop(columns=["currency"], inplace=True)
             inventory_update_date = self.database_process.query(
                 '''SELECT MAX(update_at) FROM `inventory`;''')[0][0]
-            return {"spare_part_detail_df": spare_part_detail_df, "inventory_update_date": inventory_update_date , "header": header, "script_select_column": script_select_column, "columns": columns}
+            masterlist_update_date = self.database_process.query(
+                '''SELECT MAX(update_at) FROM `spare_part_master_list`;''')[0][0]
+            return {"spare_part_detail_df": spare_part_detail_df, "inventory_update_date": inventory_update_date , "masterlist_update_date": masterlist_update_date, "header": header, "script_select_column": script_select_column, "columns": columns}
         
         def on_data_fetched(data):
             self.inventory_update_date = data["inventory_update_date"]
+            masterlist_update_date = data["masterlist_update_date"]
             spare_part_detail_df = data["spare_part_detail_df"]
             header_list = data["header"]
             columns = data["columns"]
@@ -5949,12 +6025,13 @@ class OEEAppWindow(QtWidgets.QMainWindow):
             self.stock_model = QtGui.QStandardItemModel(0, len(header_list))
             self.stock_model.setHorizontalHeaderLabels(header_list)
             self.ui.stock_table.setModel(self.stock_model)
-            self.ui.inventory_update_date.setText(str(self.inventory_update_date))
             self.image_files = spare_part_detail_df.set_index("part_code")["image_link"].to_dict()
             ImageCache.init(self.ui.stock_table)
             delegate = StockItemDelegate(buttons=("+",))
             self.safe_connect(delegate.clicked, self.on_button_clicked_stock)
             self.ui.stock_table.setItemDelegate(delegate)
+            # if view_type == "master":
+            #     spare_part_detail_df["days_per_pcs"] = 1/spare_part_detail_df["daily_usage"]
             self.add_data_to_stock_model(spare_part_detail_df, view_type=view_type)
             self.ui.stock_table.setUpdatesEnabled(True)
             self.ui.stock_table.setMouseTracking(True)
@@ -5968,8 +6045,9 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                         self.ui.stock_table.setColumnWidth(col, 80)
                     else:
                         header.setSectionResizeMode(col, QtWidgets.QHeaderView.Stretch)
+                self.ui.inventory_update_date.setText(f"Inventory update from: {self.inventory_update_date}")
             else:
-                self.ui.stock_table.sortByColumn(18, QtCore.Qt.DescendingOrder)
+                self.ui.stock_table.sortByColumn(8, QtCore.Qt.DescendingOrder)
                 header.setStretchLastSection(False)
                 for col in range(1,len(header_list)):
                     header.setSectionResizeMode(col,QtWidgets.QHeaderView.Interactive)
@@ -5977,21 +6055,30 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                         self.ui.stock_table.setColumnWidth(col, 160)
                     else:
                         self.ui.stock_table.setColumnWidth(col,80)
+                revised_date = masterlist_update_date.strftime("%d-%m-%Y")
+                next_revised = (masterlist_update_date + relativedelta(years=1)).strftime("%d-%m-%Y")
+                self.ui.inventory_update_date.setText(f'''Revised date: {revised_date}\nNext revised: {next_revised}''')
             self.ui.stock_table.horizontalHeader().setStyleSheet(
                 "QHeaderView::section { qproperty-alignment: AlignCenter; }")
             self.ui.stock_table.setSortingEnabled(True)
             self.ui.stock_table.setAlternatingRowColors(True)
             self.ui.stock_table.viewport().update()
             self.ui.stock_table.viewport().setMouseTracking(True)
-            if self.stock_filter.ui.group_cbb.count() == 0:
-                area = spare_part_detail_df["area"].dropna().unique().tolist()
-                area.sort()
+            area = spare_part_detail_df["area"].dropna().unique().tolist()
+            area.sort()
+            self.stock_filter.ui.status_cbb.clear()
+            if view_type == "detail":
                 status = spare_part_detail_df["stock_status"].dropna().unique().tolist()
                 status.sort()
-                self.stock_filter.ui.group_cbb.clear()
-                self.stock_filter.ui.group_cbb.addItems(["All"] + area)
-                self.stock_filter.ui.status_cbb.clear()
                 self.stock_filter.ui.status_cbb.addItems(["All"] + status)
+            else:
+                part_type = spare_part_detail_df["priority_level"].dropna().unique().tolist()
+                part_type.sort()
+                self.stock_filter.ui.label_4.setText("Part type")
+                self.stock_filter.ui.status_cbb.addItems(["All"] + part_type)
+            self.stock_filter.ui.group_cbb.clear()
+            self.stock_filter.ui.group_cbb.addItems(["All"] + area)
+
             self.spinner.stop()
             self.safe_connect(self.ui.filter_stock_btn.clicked, lambda: self.show_filter_stock(view_type = view_type, columns = columns, script_select_column = script_select_column))
             self.safe_connect(self.ui.reset_filter_stock_btn.clicked, self.reset_filter_stock)
@@ -6073,8 +6160,12 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                 query.append(
                     f'area = "{filter_values.get("group")}"')
             if filter_values.get("status", "") not in ["", "All"]:
-                query.append(
-                    f'stock_status = "{filter_values.get("status")} "')
+                if view_type == "detail":
+                    query.append(
+                        f'stock_status = "{filter_values.get("status")} "')
+                else:
+                    query.append(
+                                f'priority_level COLLATE utf8mb4_unicode_ci = "{filter_values.get("status")} "')
             query = " AND ".join(query)
             if query == "":
                 result = self.database_process.query(sql=f'''SELECT {script_select_column}
@@ -6160,24 +6251,36 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                     make_item(text = row["total_score"], round_up_mode = False, digit=0),
                     make_item(text = row["priority_level"]),
                     make_item(text = row["daily_usage"], round_up_mode = False, digit=4),
+                    make_item(text = (1/row["daily_usage"]), round_up_mode = False, digit=2),
                     make_item(text = row["order_cycle"], round_up_mode = False, digit=0),
                     make_item(text = row["safety_stock"], round_up_mode = False, digit=4),
-                    make_item(text = row["current_stock"], round_up_mode = False, digit=1),
+                    make_item(text = row["min_stock"], round_up_mode = False, digit=4),
+                    make_item(text = row["max_stock"], round_up_mode = False, digit=4),
                     make_item(text = row["min_stock"], round_up_mode = True, digit=1),
-                    make_item(text = row["max_stock"], round_up_mode = True, digit=1),
-                    make_item(text = row["stock_status"]),
-                    make_item(text = row["outstanding_orders"], round_up_mode = False, digit=1)
+                    make_item(text = row["max_stock"], round_up_mode = True, digit=1)
                 ]
-                              
             self.stock_model.appendRow(row_items)
             tooltip_image = image_path
             if tooltip_image:
                 spare_part.setToolTip(f'<img src="{image_path}" width="500" height="500">')
         self.ui.stock_table.resizeRowsToContents()
         self.ui.total_part_num.setText(f"{df.shape[0]}")
-        self.ui.urgent_status_part_num.setText(f"{int(df[df['stock_status'] == 'Critical Replenishment'].shape[0])}")
-        self.ui.below_min_status_part_num.setText(f"{int(df[df['stock_status'] == 'Monthly Planned Replenishment'].shape[0])}")
-        self.ui.overstock_status_part_num.setText(f"{int(df[df['stock_status'] == 'Above Target Stock'].shape[0])}")
+        if view_type == "detail":
+            self.ui.label_42.setText("Critical")
+            self.ui.urgent_status_part_num.setText(f"{int(df[df['stock_status'] == 'Critical Replenishment'].shape[0])}")
+            self.ui.label_44.setText("Monthly Planned")
+            self.ui.below_min_status_part_num.setText(f"{int(df[df['stock_status'] == 'Monthly Planned Replenishment'].shape[0])}")
+            self.ui.label_45.setText("Above Target")
+            self.ui.overstock_status_part_num.setText(f"{int(df[df['stock_status'] == 'Above Target Stock'].shape[0])}")
+            self.ui.update_inventory_btn.setHidden(False)
+        else:
+            self.ui.label_42.setText("Total A type parts")
+            self.ui.urgent_status_part_num.setText(f"{int(df[df['priority_level'] == 'A'].shape[0])}")
+            self.ui.label_44.setText("Total B type parts")
+            self.ui.below_min_status_part_num.setText(f"{int(df[df['priority_level'] == 'B'].shape[0])}")
+            self.ui.label_45.setText("Total C type parts")
+            self.ui.overstock_status_part_num.setText(f"{int(df[df['priority_level'] == 'C'].shape[0])}")
+            self.ui.update_inventory_btn.setHidden(True)
 
     def call_inventory_update(self):
         url = os.getenv("API_UPDATE_INVENTORY")
@@ -6577,7 +6680,7 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                 self.ui.SP_part_alert_table.viewport().update()
                 self.ui.SP_part_alert_table.viewport().setMouseTracking(True)
 
-            def keyinsight_generate(df, health_percentage):
+            def keyinsight_generate(df, health_percentage = None):
                 immediate_df = df[(df["stock_status"] == "Critical Replenishment") & (df["priority_level"] == "A")]
                 immediate_count = int(immediate_df.shape[0])
                 no_order_count = int((immediate_df["outstanding_orders"].fillna(0) <= 0).sum())
@@ -6598,7 +6701,7 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                     immediate_main = f'<strong>{immediate_count} parts</strong> are currently out of stock and have <strong>Critical (Priority A) impact</strong>.'
                     immediate_sub = (
                                         f'⇒ <strong>{no_order_count} / {immediate_count} parts</strong> have no outstanding order. '
-                                        f'<span style="color:#c62828; font-weight:700; font-size:12px;">Issue purchase orders immediately.</span>'
+                                        f'<span style="color:#c62828; font-weight:700; font-size:12px;">Consider urgent POs for critical parts or plan replenishments monthly.</span>'
                                     )
                 else:
                     immediate_main = 'No critical (Priority A) parts are currently out of stock.'
@@ -6813,25 +6916,26 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                             )
             area_priorities = df["area"].dropna().unique().tolist()
             area_priorities.sort()
-            draw_column_chart(
-                                self.ui.SP_part_byarea_chart,
-                                df,
-                                category_column="area",
-                                priorities=area_priorities,
-                                title="Stock status by area",
-                                x_label="Area",
-                                y_label="Number of parts",
-                                legend_label=categories_label_dict
-                            )
+            # draw_column_chart(
+            #                     self.ui.SP_part_byarea_chart,
+            #                     df,
+            #                     category_column="area",
+            #                     priorities=area_priorities,
+            #                     title="Stock status by area",
+            #                     x_label="Area",
+            #                     y_label="Number of parts",
+            #                     legend_label=categories_label_dict
+            #                 )
             df_alerts = df[df["stock_status"].isin(["Critical Replenishment", "Monthly Planned Replenishment"])].copy()
             table_alerts(df_alerts)
             df_alerts = df_alerts.sort_values(by=["stock_status", "area"],ascending=[True, True]).reset_index(drop=True)
             df_export = df_alerts.drop(columns=["total_score"])
             df_export[["min_stock", "max_stock"]] = np.ceil(df_export[["min_stock", "max_stock"]])
-            health = draw_health_gauge(df)
+            df_export["PO_quantity"] = df_export["min_stock"] - df_export["current_stock"]
+            # health = draw_health_gauge(df)
             self.ui.SP_key_insight_lbl.setWordWrap(True)
             self.ui.SP_key_insight_lbl.setTextFormat(QtCore.Qt.RichText)
-            self.ui.SP_key_insight_lbl.setText(keyinsight_generate(df, health))
+            self.ui.SP_key_insight_lbl.setText(keyinsight_generate(df))
             self.safe_connect(self.ui.spare_part_download_btn.clicked, lambda: self.Download_data(df = df_export, filename = f"Spare_part_stock_alert_{dt.date.today():%Y-%m-%d}", title = f"SPARE PART ALERT DATA - {dt.date.today():%Y/%m/%d}"))
             self.spinner.stop()
         try:
@@ -6847,7 +6951,7 @@ class OEEAppWindow(QtWidgets.QMainWindow):
             QtWidgets.QMessageBox.critical(
                 self, "Error", f"Failed to load stock dashboard data: {e}")
 
-    def Download_data(self, df, parent=None, filename="Export.xlsx", sheet_name="Data",title=None):
+    def Download_data(self, df, parent=None, filename="Export.xlsx", sheet_name="Data",title=None, action = False):
         if df is None or df.empty:
             QtWidgets.QMessageBox.warning(
                 parent, "Warning", "No data available to export!"
@@ -6860,11 +6964,15 @@ class OEEAppWindow(QtWidgets.QMainWindow):
         if not file_path.lower().endswith(".xlsx"):
             file_path += ".xlsx"
         try:
+            export_df = df.copy()
+
+            if action:
+                export_df["action"] = ""
             with pd.ExcelWriter(
                 file_path,
                 engine="openpyxl"
             ) as writer:
-                df.to_excel(
+                export_df.to_excel(
                     writer,
                     sheet_name=sheet_name,
                     index=False,
@@ -6952,12 +7060,41 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                 # Freeze header
                 ws.freeze_panes = f"A{header_row + 1}"
                 # Auto filter
-                ws.auto_filter.ref = (
-                    f"A{header_row}:"
-                    f"{openpyxl.utils.get_column_letter(len(df.columns))}{ws.max_row}"
-                )
+                # ws.auto_filter.ref = (
+                #     f"A{header_row}:"
+                #     f"{openpyxl.utils.get_column_letter(len(df.columns))}{ws.max_row}"
+                # )
                 # Page layout
                 ws.sheet_view.showGridLines = False
+                # =========================
+                # ACTION DROPDOWN
+                # =========================
+                if action:
+                    from openpyxl.worksheet.datavalidation import DataValidation
+
+                    action_col = len(export_df.columns)
+
+                    action_letter = openpyxl.utils.get_column_letter(action_col)
+
+                    dv = DataValidation(
+                        type="list",
+                        formula1='"UPDATE,INSERT,DELETE"',
+                        allow_blank=True
+                    )
+
+                    dv.error = "Please select UPDATE, INSERT or DELETE."
+                    dv.errorTitle = "Invalid Action"
+                    dv.prompt = "Select an action."
+                    dv.promptTitle = "action"
+
+                    ws.add_data_validation(dv)
+
+                    dv.add(
+                        f"{action_letter}{header_row + 1}:"
+                        f"{action_letter}{max(ws.max_row, header_row + 1000)}"
+                    )
+
+                    ws.column_dimensions[action_letter].width = 18
             QtWidgets.QMessageBox.information(
                 parent,
                 "Export Successful",
@@ -7360,8 +7497,6 @@ class OEEAppWindow(QtWidgets.QMainWindow):
             self.DT_dashboard_worker.start()
         except Exception as e:
             self.spinner.stop()
-            # QtWidgets.QMessageBox.critical(
-            #     self, "Error", f"Failed to load data: {e}")
 
 
     # def Sparkline_chart(self, widget, data, color, title=""):
@@ -7733,7 +7868,6 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                 dy = 0
             x_axis = RotatedAxisItem(
                 angle=_angle, dx=dx, dy=dy, orientation='bottom')
-            # plot = pg.PlotWidget(axisItems={'bottom': x_axis})
             plot = pg.PlotWidget(axisItems={'bottom': x_axis})
 
             # ================= SCROLL AREA =================
@@ -7762,8 +7896,6 @@ class OEEAppWindow(QtWidgets.QMainWindow):
             )
 
             scroll_area.setFrameShape(QtWidgets.QFrame.NoFrame)
-
-            # Đưa PlotWidget vào ScrollArea
             scroll_area.setWidget(plot)
 
             scroll_area.setSizePolicy(
@@ -7803,18 +7935,24 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                 "Shift 2": (142, 71, 130, 150),
                 "Shift 3": (60, 209, 197, 150),
             }
-            bar1 = pg.BarGraphItem(x=x, y0=np.zeros(len(x)), y1=s1,
+            bar1 = pg.BarGraphItem(x=x, y0=np.zeros(len(x)), y1=s1+s2+s3,
                                    width=0.6, brush=pg.mkBrush(*colors["Shift 1"]),
                                    pen=pg.mkPen((248, 12, 145, 255), width=0.5))
-            bar2 = pg.BarGraphItem(x=x, y0=s1, y1=s1+s2,
-                                   width=0.6, brush=pg.mkBrush(*colors["Shift 2"]),
-                                   pen=pg.mkPen((198, 53, 170, 255), width=0.5))
-            bar3 = pg.BarGraphItem(x=x, y0=s1+s2, y1=total,
-                                   width=0.6, brush=pg.mkBrush(*colors["Shift 3"]),
-                                   pen=pg.mkPen((0, 255, 235, 255), width=0.5))
+            # bar2 = pg.BarGraphItem(x=x, y0=s1, y1=s1+s2,
+            #                        width=0.6, brush=pg.mkBrush(*colors["Shift 2"]),
+            #                        pen=pg.mkPen((198, 53, 170, 255), width=0.5))
+            # bar3 = pg.BarGraphItem(x=x, y0=s2+s3, y1=total,
+            #                        width=0.6, brush=pg.mkBrush(*colors["Shift 3"]),
+            #                        pen=pg.mkPen((0, 255, 235, 255), width=0.5))
+            # bar2 = pg.BarGraphItem(x=x, y0=s1, y1=s1+s2,
+            #                        width=0.6, brush=pg.mkBrush(*colors["Shift 2"]),
+            #                        pen=pg.mkPen((248, 12, 145, 255), width=0.5))
+            # bar3 = pg.BarGraphItem(x=x, y0=s1+s2, y1=total,
+            #                        width=0.6, brush=pg.mkBrush(*colors["Shift 3"]),
+            #                        pen=pg.mkPen((248, 12, 145, 255), width=0.5))
             plot.addItem(bar1)
-            plot.addItem(bar2)
-            plot.addItem(bar3)
+            # plot.addItem(bar2)
+            # plot.addItem(bar3)
             cum = np.cumsum(total) / total.sum() * 100
             vb2 = pg.ViewBox()
             plot.scene().addItem(vb2)
@@ -7875,9 +8013,9 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                         if group_col == 'Machine Code'
                         else ''
                     )
-                    + f"\nShift 1: {s1[index]:.2f} min"
-                    + f"\nShift 2: {s2[index]:.2f} min"
-                    + f"\nShift 3: {s3[index]:.2f} min"
+                    # + f"\nShift 1: {s1[index]:.2f} min"
+                    # + f"\nShift 2: {s2[index]:.2f} min"
+                    # + f"\nShift 3: {s3[index]:.2f} min"
                     + f"\nTotal: {total[index]:.2f} min"
                     + f"\nCumulative: {cum[index] - cum[index-1] if index > 0 else cum[index]:.2f} %"
                 )
@@ -7952,32 +8090,32 @@ class OEEAppWindow(QtWidgets.QMainWindow):
             main_vb.wheelEvent = lambda ev: ev.ignore()
             vb2.mouseDragEvent = lambda ev, axis=None: ev.ignore()
             vb2.wheelEvent = lambda ev: ev.ignore()
-            if self.ui.DT_chart_legend.layout() is not None:
-                return
-            legend_layout = QtWidgets.QHBoxLayout()
-            legend_layout.setContentsMargins(0, 0, 0, 0)
-            legend_layout.setSpacing(5)
-            self.ui.DT_chart_legend.setLayout(legend_layout)
-            horizontal_spacer = QtWidgets.QSpacerItem(
-                20, 10, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
-            legend_layout.addItem(horizontal_spacer)
-            for label, color in colors.items():
-                legend_item = QtWidgets.QWidget()
-                legend_item.setFixedSize(100, 30)
-                legend_layout_item = QtWidgets.QHBoxLayout(legend_item)
-                legend_layout_item.setContentsMargins(0, 0, 0, 0)
-                legend_layout_item.setSpacing(5)
-                color_box = QtWidgets.QLabel()
-                color_box.setFixedSize(12, 12)
-                color_box.setStyleSheet(
-                    f"background-color: rgba({color[0]}, {color[1]}, {color[2]}, {color[3]}); border: 1px solid rgba({color[0]}, {color[1]}, {color[2]}, 255); border-radius: 0px;")
-                legend_layout_item.addWidget(color_box)
-                legend_label = QtWidgets.QLabel()
-                legend_label.setText(label)
-                legend_label.setStyleSheet("color: gray; font-size: 8pt;")
-                legend_layout_item.addWidget(legend_label)
-                legend_layout.addWidget(legend_item)
-            legend_layout.addItem(horizontal_spacer)
+            # if self.ui.DT_chart_legend.layout() is not None:
+            #     return
+            # legend_layout = QtWidgets.QHBoxLayout()
+            # legend_layout.setContentsMargins(0, 0, 0, 0)
+            # legend_layout.setSpacing(5)
+            # self.ui.DT_chart_legend.setLayout(legend_layout)
+            # horizontal_spacer = QtWidgets.QSpacerItem(
+            #     20, 10, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
+            # legend_layout.addItem(horizontal_spacer)
+            # for label, color in colors.items():
+            #     legend_item = QtWidgets.QWidget()
+            #     legend_item.setFixedSize(100, 30)
+            #     legend_layout_item = QtWidgets.QHBoxLayout(legend_item)
+            #     legend_layout_item.setContentsMargins(0, 0, 0, 0)
+            #     legend_layout_item.setSpacing(5)
+            #     color_box = QtWidgets.QLabel()
+            #     color_box.setFixedSize(12, 12)
+            #     color_box.setStyleSheet(
+            #         f"background-color: rgba({color[0]}, {color[1]}, {color[2]}, {color[3]}); border: 1px solid rgba({color[0]}, {color[1]}, {color[2]}, 255); border-radius: 0px;")
+            #     legend_layout_item.addWidget(color_box)
+            #     legend_label = QtWidgets.QLabel()
+            #     legend_label.setText(label)
+            #     legend_label.setStyleSheet("color: gray; font-size: 8pt;")
+            #     legend_layout_item.addWidget(legend_label)
+            #     legend_layout.addWidget(legend_item)
+            # legend_layout.addItem(horizontal_spacer)
         except Exception as e:
             QtWidgets.QMessageBox.critical(
                 self, "Error", f"Failed to draw chart: {e}")
@@ -8305,6 +8443,7 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                                                                                               line_name=self.ui.DT_DD_line_cbb.currentText(),
                                                                                               machine_code=self.ui.DT_DD_machine_code_lnedit.text(),
                                                                                               date=self.ui.DT_DD_date_edit.date().toString("yyyy-MM-dd")))
+            self.safe_connect(self.ui.DT_DD_update_btn.clicked, lambda: self.Update_downtime_data())
         except Exception as e:
             QtWidgets.QMessageBox.critical(
                 self, "Error", f"Failed to initialize data table: {e}")
@@ -8384,8 +8523,7 @@ class OEEAppWindow(QtWidgets.QMainWindow):
                                        data_frame=dataframe_for_sumary_table, working_time=working_time[["Date", "operation_hours"]])
             self.DT_summary_chart_show(self.ui.DT_DD_summary_chart_widget, "error", dataframe_for_sumary_table, (
                 self.ui.DT_DD_error_chart_btn, self.ui.DT_DD_line_chart_btn, self.ui.DT_DD_machine_chart_btn))
-            self.safe_connect(self.ui.DT_DD_insert_btn.clicked, lambda: self.insert_row_QTableview(
-                self.DT_detail_model, self.ui.DT_DD_record_table))
+            self.safe_connect(self.ui.DT_DD_insert_btn.clicked, lambda: self.Download_data(df = dataframe_for_sumary_table[["id", "date","line","start_time","technical_start_time","finish_time","technical_name","error_code","machine_code"]], filename=f"Downtime_data_{area_name}_{date}.xlsx", action = True))
             self.safe_connect(self.ui.DT_DD_error_chart_btn.clicked, lambda: self.DT_summary_chart_show(self.ui.DT_DD_summary_chart_widget, "error",
                               dataframe_for_sumary_table, (self.ui.DT_DD_error_chart_btn, self.ui.DT_DD_line_chart_btn, self.ui.DT_DD_machine_chart_btn)))
             self.safe_connect(self.ui.DT_DD_line_chart_btn.clicked, lambda: self.DT_summary_chart_show(self.ui.DT_DD_summary_chart_widget, "line",
@@ -8422,6 +8560,146 @@ class OEEAppWindow(QtWidgets.QMainWindow):
             QtWidgets.QMessageBox.critical(
                 self, "Error", f"Failed to insert new row: {e}")
 
+    def normalize_time(self, value):
+        if pd.isna(value):
+            return None
+        if isinstance(value, (pd.Timestamp, dt.datetime, dt.time)):
+            return dt.time(
+                value.hour,
+                value.minute,
+                value.second
+            )
+        if isinstance(value, (pd.Timedelta, dt.timedelta)):
+            total_seconds = int(value.total_seconds()) % 86400
+            hours, remainder = divmod(total_seconds, 3600)
+            minutes, seconds = divmod(remainder, 60)
+            return dt.time(hours, minutes, seconds)
+
+        if isinstance(value, (int, float, np.number)):
+            if 0 <= value < 1:
+                total_seconds = round(float(value) * 86400) % 86400
+                return (
+                    dt.datetime.min +
+                    dt.timedelta(seconds=total_seconds)
+                ).time()
+            return None
+
+        value = str(value).strip()
+        if value.lower() in ("<na>", "nan", "nat", ""):
+            return None
+        if value in ("24:00", "24:00:00"):
+            return dt.time(0, 0)
+        for fmt in ("%H:%M:%S", "%H:%M"):
+            try:
+                return dt.datetime.strptime(value, fmt).time()
+            except ValueError:
+                pass
+        raise ValueError(f"Invalid time format: {value}")
+    
+    @QtCore.pyqtSlot()
+    def Update_downtime_data(self):
+        try:
+            file_path, _ = QtWidgets.QFileDialog.getOpenFileName(
+            self, "Select Excel File", "", "Excel Files (*.xlsx *.xls)")
+            if not file_path:
+                return
+            df = pd.read_excel(file_path, sheet_name=f"Data", header=0, engine="openpyxl")
+            time_columns = [
+                    "start_time",
+                    "technical_start_time",
+                    "finish_time"
+                ]
+            for col in time_columns:
+                df[col] = df[col].apply(self.normalize_time)
+            insert_df = df.loc[(df["action"] == "INSERT") & (~df["id"].notna()) & (df["id"].astype(str).str.strip() != ""),:]
+            update_df = df.loc[df["action"] == "UPDATE",:]
+            delete_df = df.loc[df["action"] == "DELETE",:]
+            insert_sql = '''
+                            INSERT INTO `downtime_records`
+                                (`machine_id`, `line_id`, `downtime_date`, `downtime_start_time`,
+                                `downtime_start_repair_time`, `downtime_end_time`, `staff_name`, `error_code`)
+                            SELECT
+                                (SELECT machine_id FROM `machines` WHERE machine_code = :machine_code),
+                                (SELECT line_id FROM `production_lines` WHERE line_name = :line_name),
+                                :downtime_date,
+                                :downtime_start_time,
+                                :downtime_start_repair_time,
+                                :downtime_end_time,
+                                :staff_name,
+                                :error_code;
+                            '''
+            update_sql = '''
+                            UPDATE `downtime_records`
+                            SET
+                                `machine_id` = (SELECT machine_id FROM `machines` WHERE machine_code = :machine_code),
+                                `line_id` = (SELECT line_id FROM `production_lines` WHERE line_name = :line_name),
+                                `downtime_date` = :downtime_date,
+                                `downtime_start_time` = :downtime_start_time,
+                                `downtime_start_repair_time` = :downtime_start_repair_time,
+                                `downtime_end_time` = :downtime_end_time,
+                                `staff_name` = :staff_name,
+                                `error_code` = :error_code
+                            WHERE `downtime_record_id` = :downtime_id;
+                        '''
+            delete_sql = '''
+                            DELETE FROM `downtime_records`
+                            WHERE `downtime_record_id` = :downtime_id;
+                        '''
+
+            insert_data_list = [
+                {
+                    "machine_code": row["machine_code"],
+                    "line_name": row["line"],
+                    "downtime_date": row["date"],
+                    "downtime_start_time": row["start_time"],
+                    "downtime_start_repair_time": row["technical_start_time"],
+                    "downtime_end_time": row["finish_time"],
+                    "staff_name": row["technical_name"],
+                    "error_code": row["error_code"],
+                }
+                for _, row in insert_df.iterrows()
+            ]
+            update_data_list = [
+                            {
+                                "machine_code": row["machine_code"],
+                                "line_name": row["line"],
+                                "downtime_date": row["date"],
+                                "downtime_start_time": row["start_time"],
+                                "downtime_start_repair_time": row["technical_start_time"],
+                                "downtime_end_time": row["finish_time"],
+                                "staff_name": row["technical_name"],
+                                "error_code": row["error_code"],
+                                "downtime_id": row["id"]
+                            }
+                    for _, row in update_df.iterrows()
+            ]
+            delete_data_list = [
+                                {
+                                "downtime_id": row["id"]
+                                }
+                    for _, row in delete_df.iterrows()
+            ]
+            with self.database_process.Session() as session:
+                try:
+                    if not insert_df.empty:
+                        insert_result = session.execute(
+                            text(insert_sql), insert_data_list, execution_options={"executemany": True})
+                    if not update_df.empty:
+                        update_result = session.execute(text(
+                            update_sql), update_data_list, execution_options={"executemany": True})
+                    if not delete_df.empty:
+                        delete_result = session.execute(text(
+                            delete_sql), delete_data_list, execution_options={"executemany": True})
+                    session.commit()
+                    QtWidgets.QMessageBox.information(
+                        self, "Success", "Data has been successfully imported to the database.")
+                except Exception as e:
+                    session.rollback()
+                    raise e
+        except Exception as e:
+            QtWidgets.QMessageBox.critical(
+                self, "Error", f"Failed to update downtime data: {e}")
+    
     @QtCore.pyqtSlot()
     def Import_data_Downtime_page(self):
         self.style_button_with_shadow(
@@ -11550,10 +11828,9 @@ class Progress_DonutChart(QtWidgets.QWidget):
         painter.drawText(
             QtCore.QRectF(x, y, size, size),
             QtCore.Qt.AlignmentFlag.AlignCenter,
-            f"{int(self.value)}%"
+            f"{int(round(self.value,0))}%"
         )
         if self.has_Lengend:
-        # Legend
             if self.parameter_name == "%OEE":
                 dot_r = int(size * 0.045)
                 legend_x = int(x - x*0.05)
@@ -11828,13 +12105,13 @@ class Bullet_Status_Bar(QtWidgets.QWidget):
             painter.setBrush(QtGui.QColor(self.target_color))
             painter.setPen(QtCore.Qt.PenStyle.NoPen)
             painter.drawRect(QtCore.QRectF(target_x - 1, top_margin, 2, height_bar))
-            target_text_rect = QtCore.QRectF(left_margin + width_bar * (self.target_value / self.max_value) - 20, top_margin-radius*2.1, 80, height_bar)
+            target_text_rect = QtCore.QRectF(left_margin + width_bar * (self.target_value / self.max_value) - 45, top_margin-radius*2.1, 80, height_bar)
             painter.setFont(QtGui.QFont("Arial", 9, QtGui.QFont.Weight.Bold))
             painter.setPen(QtGui.QColor(self.target_color))
             if self.target_value >99:
-                target_value_show = self.format_time(time_value = self.target_value, input_unit = "m", output_unit = True )
+                target_value_show = f"{self.target_value/60:.2f}h"
             else:
-                target_value_show = int(self.target_value)
+                target_value_show = f"{int(self.target_value)}m"
             painter.drawText(target_text_rect, QtCore.Qt.AlignmentFlag.AlignCenter, f"KPI = {target_value_show}")
     
         if self.html_doc:
@@ -12175,16 +12452,6 @@ class OEE_Edit_Data(QtWidgets.QDialog):
                     item = QtGui.QStandardItem(str(self.data["total_loss_mins"]))
                     item.setTextAlignment(QtCore.Qt.AlignCenter)
                     self.data_model.setItem(5, 1, item)
-                # elif edit_object == "breaktime":
-                #     self.data["break_time"] = float(self.ui.breaktime_lnedit.text().strip())
-                #     item = QtGui.QStandardItem(str(self.data["break_time"]))
-                #     item.setTextAlignment(QtCore.Qt.AlignCenter)
-                #     self.data_model.setItem(2, 1, item)
-                # elif edit_object == "setuptime":
-                #     self.data["setup_time"] =  float(self.ui.setuptime_lnedit.text().strip())
-                #     item = QtGui.QStandardItem(str(self.data["setup_time"]))
-                #     item.setTextAlignment(QtCore.Qt.AlignCenter)
-                #     self.data_model.setItem(3, 1, item)
                 available_time = self.data["planed_time"] - self.data["total_loss_mins"]
                 self.data["available_time_mins"] = available_time
                 item = QtGui.QStandardItem(str(available_time))
@@ -12278,21 +12545,7 @@ class OEE_Other_Data(QtWidgets.QDialog):
         try:
             areas = self.database.query(sql='''SELECT downtime_area_name FROM downtime_areas''')
             self.ui.OEE_OD_area_cbb.addItems([row[0] for row in areas])
-            models = self.database.query(sql='''SELECT model_name 
-                                                            FROM `product_models_oee` as pmo
-                                                            JOIN `departments` as d
-                                                            ON pmo.department_id = d.department_id
-                                                            JOIN downtime_areas as da
-                                                            ON da.department_id = d.department_id
-                                                            WHERE da.downtime_area_name = :area_name;''', params={"area_name": areas[0][0]})
-            self.ui.OEE_OD_model_cbb.addItems([row[0] for row in models])
-            lines = self.database.query(sql='''SELECT DISTINCT pl.line_name
-                                                            FROM `production_lines` as pl
-                                                            JOIN `production_output` as po
-                                                            ON pl.line_id = po.line_id
-                                                            WHERE  MONTH(po.production_date) = :month AND YEAR(po.production_date) = :year;''', 
-                                                            params={ "month": self.ui.OEE_OD_period_edit.date().month(), "year": self.ui.OEE_OD_period_edit.date().year()})
-            self.ui.OEE_OD_line_cbb.addItems([row[0] for row in lines])
+            self.filter_process()
         except Exception as e:
             QtWidgets.QMessageBox.critical(self, "Error", f"Failed to load data: {e}")
         self.setWindowIcon(QtGui.QIcon(resource_path("Icons/OEE.ico")))
@@ -12303,7 +12556,6 @@ class OEE_Other_Data(QtWidgets.QDialog):
         self.data_operation_time_model = QtGui.QStandardItemModel(0 , 9)
         self.data_operation_time_model.setHorizontalHeaderLabels(header)
         self.tab_changing(self.ui.Tab_widget.currentIndex())
-
         self.show_data()
         self.setup_signals()
         
@@ -12426,14 +12678,14 @@ class OEE_Other_Data(QtWidgets.QDialog):
                                                             WHERE da.downtime_area_name = :area_name;''', params={"area_name": area_name})
             self.ui.OEE_OD_model_cbb.clear()
             self.ui.OEE_OD_model_cbb.addItems([row[0] for row in models])
-            month = self.ui.OEE_OD_period_edit.date().month()
-            year = self.ui.OEE_OD_period_edit.date().year()
             lines = self.database.query(sql='''SELECT DISTINCT pl.line_name
                                                             FROM `production_lines` as pl
-                                                            JOIN `production_output` as po
-                                                            ON pl.line_id = po.line_id
-                                                            WHERE MONTH(po.production_date) = :month AND YEAR(po.production_date) = :year;''', 
-                                                            params={ "month": month, "year": year})
+                                                            JOIN `production_output` as po ON pl.line_id = po.line_id
+                                                            JOIN `downtime_areas_production_lines` as dapl ON pl.line_id = dapl.line_id
+                                                            JOIN `downtime_areas` as da ON dapl.downtime_area_id = da.downtime_area_id
+                                                            WHERE da.downtime_area_name = :area_name
+                                                            ORDER BY pl.line_name;''', 
+                                                            params={ "area_name": area_name })
             self.ui.OEE_OD_line_cbb.clear()
             self.ui.OEE_OD_line_cbb.addItems([row[0] for row in lines])
         except Exception as e:
@@ -13373,7 +13625,6 @@ class Mini_Card(QtWidgets.QFrame):
         self.format_time = format_time
         self.line_name = data["line_name"]
         self.model_name = data["model_name"]
-        # self.process_name = data["process"]
         self.oee_target = data["oee_target"]
         self.oee_value = data["oee_value"]*100
         self.a_value = data["availability_value"]
@@ -13399,7 +13650,6 @@ class Mini_Card(QtWidgets.QFrame):
     def information(self):
         self.ui.line_lbl.setText(self.line_name)
         self.ui.model_lbl.setText(self.model_name)
-        # self.ui.process_lbl.setText(self.process_name)
 
     def donut_chart(self, percent_value):
         old_layout = self.ui.OEE_chart.layout()
@@ -13463,12 +13713,10 @@ class Filter_Frame(QtWidgets.QFrame):
         filter_values = {}
         for filter_name in self.filter_using:
             frame = self.filter_mapping[filter_name]
-
             line_edit = frame.findChild(QtWidgets.QLineEdit)
             if line_edit:
                 filter_values[filter_name] = line_edit.text().strip()
                 continue
-
             combo = frame.findChild(QtWidgets.QComboBox)
             if combo:
                 filter_values[filter_name] = combo.currentText()

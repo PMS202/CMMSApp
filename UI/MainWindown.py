@@ -322,10 +322,6 @@ class Ui_MainWindow(object):
         self.verticalLayout_103.addWidget(self.groupBox_6)
         self.verticalLayout_74.addWidget(self.frame_180)
 
-        self.OEE_load_filter_btn = QtWidgets.QPushButton(self.frame_115)
-        self.OEE_load_filter_btn.setObjectName(u"OEE_load_filter_btn")
-        self.OEE_load_filter_btn.setStyleSheet(qss)
-        self.verticalLayout_74.addWidget(self.OEE_load_filter_btn)
 
         self.verticalSpacer_3 = QtWidgets.QSpacerItem(
             20, 40, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.MinimumExpanding)
@@ -1162,26 +1158,26 @@ class Ui_MainWindow(object):
         self.frame_183.setObjectName(u"frame_183")
         self.frame_183.setFrameShape(QtWidgets.QFrame.StyledPanel)
         self.frame_183.setFrameShadow(QtWidgets.QFrame.Raised)
-        self.frame_183.setStyleSheet(''' QFrame#frame_183{
-                                        background-color: #FFFFFF;
-                                        border-radius: 12px;
-                                        border-left: 5px solid #0F4C81;
-                                        border-top: 1px solid #E5E7EB;
-                                        border-right: 1px solid #E5E7EB;
-                                        border-bottom: 1px solid #E5E7EB; 
-                                     }''')
-        self.shadow = QtWidgets.QGraphicsDropShadowEffect(self.frame_183)
-        self.shadow.setBlurRadius(8)
-        self.shadow.setColor(QtGui.QColor(0, 0, 0, 10))
-        self.shadow.setOffset(0, 2)
-        self.frame_183.setGraphicsEffect(self.shadow)
+        # self.frame_183.setStyleSheet(''' QFrame#frame_183{
+        #                                 background-color: #FFFFFF;
+        #                                 border-radius: 12px;
+        #                                 border-left: 5px solid #0F4C81;
+        #                                 border-top: 1px solid #E5E7EB;
+        #                                 border-right: 1px solid #E5E7EB;
+        #                                 border-bottom: 1px solid #E5E7EB; 
+        #                              }''')
+        # self.shadow = QtWidgets.QGraphicsDropShadowEffect(self.frame_183)
+        # self.shadow.setBlurRadius(8)
+        # self.shadow.setColor(QtGui.QColor(0, 0, 0, 10))
+        # self.shadow.setOffset(0, 2)
+        # self.frame_183.setGraphicsEffect(self.shadow)
         self.verticalLayout_107 = QtWidgets.QVBoxLayout(self.frame_183)
         self.verticalLayout_107.setObjectName(u"verticalLayout_107")
         self.label_119 = QtWidgets.QLabel(self.frame_183)
         self.label_119.setObjectName(u"label_119")
         self.label_119.setMaximumSize(QtCore.QSize(16777215, 30))
         self.label_119.setFont(QtGui.QFont("Segoe UI", 10, QtGui.QFont.Bold))
-        self.label_119.setStyleSheet("color: #6B7280; border: none;")
+        # self.label_119.setStyleSheet("color: #6B7280; border: none;")
         self.verticalLayout_107.addWidget(self.label_119)
 
         self.OEE_highest_perfom_value = QtWidgets.QLabel(self.frame_183)
@@ -1197,26 +1193,26 @@ class Ui_MainWindow(object):
         self.frame_184.setObjectName(u"frame_184")
         self.frame_184.setFrameShape(QtWidgets.QFrame.StyledPanel)
         self.frame_184.setFrameShadow(QtWidgets.QFrame.Raised)
-        self.frame_184.setStyleSheet(''' QFrame#frame_184{
-                                        background-color: #FFFFFF;
-                                        border-radius: 12px;
-                                        border-left: 5px solid #E74C3C;
-                                        border-top: 1px solid #E5E7EB;
-                                        border-right: 1px solid #E5E7EB;
-                                        border-bottom: 1px solid #E5E7EB; 
-                                     }''')
-        self.shadow = QtWidgets.QGraphicsDropShadowEffect(self.frame_184)
-        self.shadow.setBlurRadius(8)
-        self.shadow.setColor(QtGui.QColor(0, 0, 0, 10))
-        self.shadow.setOffset(0, 2)
-        self.frame_184.setGraphicsEffect(self.shadow)
+        # self.frame_184.setStyleSheet(''' QFrame#frame_184{
+        #                                 background-color: #FFFFFF;
+        #                                 border-radius: 12px;
+        #                                 border-left: 5px solid #E74C3C;
+        #                                 border-top: 1px solid #E5E7EB;
+        #                                 border-right: 1px solid #E5E7EB;
+        #                                 border-bottom: 1px solid #E5E7EB; 
+        #                              }''')
+        # self.shadow = QtWidgets.QGraphicsDropShadowEffect(self.frame_184)
+        # self.shadow.setBlurRadius(8)
+        # self.shadow.setColor(QtGui.QColor(0, 0, 0, 10))
+        # self.shadow.setOffset(0, 2)
+        # self.frame_184.setGraphicsEffect(self.shadow)
         self.verticalLayout_106 = QtWidgets.QVBoxLayout(self.frame_184)
         self.verticalLayout_106.setObjectName(u"verticalLayout_106")
         self.label_121 = QtWidgets.QLabel(self.frame_184)
         self.label_121.setObjectName(u"label_121")
         self.label_121.setMaximumSize(QtCore.QSize(16777215, 30))
         self.label_121.setFont(QtGui.QFont("Segoe UI", 10, QtGui.QFont.Bold))
-        self.label_121.setStyleSheet("color: #6B7280; border: none;")
+        # self.label_121.setStyleSheet("color: #6B7280; border: none;")
         self.verticalLayout_106.addWidget(self.label_121)
 
         self.OEE_lowest_perfom_value = QtWidgets.QLabel(self.frame_184)
@@ -1232,26 +1228,26 @@ class Ui_MainWindow(object):
         self.frame_185.setObjectName(u"frame_185")
         self.frame_185.setFrameShape(QtWidgets.QFrame.StyledPanel)
         self.frame_185.setFrameShadow(QtWidgets.QFrame.Raised)
-        self.frame_185.setStyleSheet(''' QFrame#frame_185{
-                                        background-color: #FFFFFF;
-                                        border-radius: 12px;
-                                        border-left: 5px solid #8E44AD;
-                                        border-top: 1px solid #E5E7EB;
-                                        border-right: 1px solid #E5E7EB;
-                                        border-bottom: 1px solid #E5E7EB; }
-                                     ''')
-        self.shadow = QtWidgets.QGraphicsDropShadowEffect(self.frame_185)
-        self.shadow.setBlurRadius(8)
-        self.shadow.setColor(QtGui.QColor(0, 0, 0, 10))
-        self.shadow.setOffset(0, 2)
-        self.frame_185.setGraphicsEffect(self.shadow)
+        # self.frame_185.setStyleSheet(''' QFrame#frame_185{
+        #                                 background-color: #FFFFFF;
+        #                                 border-radius: 12px;
+        #                                 border-left: 5px solid #8E44AD;
+        #                                 border-top: 1px solid #E5E7EB;
+        #                                 border-right: 1px solid #E5E7EB;
+        #                                 border-bottom: 1px solid #E5E7EB; }
+        #                              ''')
+        # self.shadow = QtWidgets.QGraphicsDropShadowEffect(self.frame_185)
+        # self.shadow.setBlurRadius(8)
+        # self.shadow.setColor(QtGui.QColor(0, 0, 0, 10))
+        # self.shadow.setOffset(0, 2)
+        # self.frame_185.setGraphicsEffect(self.shadow)
         self.verticalLayout_105 = QtWidgets.QVBoxLayout(self.frame_185)
         self.verticalLayout_105.setObjectName(u"verticalLayout_105")
         self.label_124 = QtWidgets.QLabel(self.frame_185)
         self.label_124.setObjectName(u"label_124")
         self.label_124.setMaximumSize(QtCore.QSize(16777215, 30))
         self.label_124.setFont(QtGui.QFont("Segoe UI", 10, QtGui.QFont.Bold))
-        self.label_124.setStyleSheet("color: #6B7280; border: none;")
+        # self.label_124.setStyleSheet("color: #6B7280; border: none;")
         self.verticalLayout_105.addWidget(self.label_124)
 
         self.Number_production_model = QtWidgets.QLabel(self.frame_185)
@@ -1388,20 +1384,20 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_105.addWidget(self.groupBox_8)
 
-        self.groupBox_10 = QtWidgets.QGroupBox(self.frame_147)
-        self.groupBox_10.setObjectName(u"groupBox_10")
-        self.groupBox_10.setMinimumSize(QtCore.QSize(100, 0))
-        self.groupBox_10.setFont(font2)
-        self.groupBox_10.setStyleSheet(qss)
-        self.horizontalLayout_103 = QtWidgets.QHBoxLayout(self.groupBox_10)
-        self.horizontalLayout_103.setObjectName(u"horizontalLayout_103")
-        self.OEE_Data_Process_cbb = QtWidgets.QComboBox(self.groupBox_10)
-        self.OEE_Data_Process_cbb.setObjectName(u"OEE_Data_Process_cbb")
+        # self.groupBox_10 = QtWidgets.QGroupBox(self.frame_147)
+        # self.groupBox_10.setObjectName(u"groupBox_10")
+        # self.groupBox_10.setMinimumSize(QtCore.QSize(100, 0))
+        # self.groupBox_10.setFont(font2)
+        # self.groupBox_10.setStyleSheet(qss)
+        # self.horizontalLayout_103 = QtWidgets.QHBoxLayout(self.groupBox_10)
+        # self.horizontalLayout_103.setObjectName(u"horizontalLayout_103")
+        # self.OEE_Data_Process_cbb = QtWidgets.QComboBox(self.groupBox_10)
+        # self.OEE_Data_Process_cbb.setObjectName(u"OEE_Data_Process_cbb")
 
-        self.horizontalLayout_103.addWidget(self.OEE_Data_Process_cbb)
+        # self.horizontalLayout_103.addWidget(self.OEE_Data_Process_cbb)
 
 
-        self.horizontalLayout_105.addWidget(self.groupBox_10)
+        # self.horizontalLayout_105.addWidget(self.groupBox_10)
 
         self.OEE_Data_Load_btn = QtWidgets.QPushButton(self.frame_147)
         self.OEE_Data_Load_btn.setObjectName(u"OEE_Data_Load_btn")
@@ -1623,6 +1619,7 @@ class Ui_MainWindow(object):
         sizePolicy4.setHeightForWidth(self.botneck_keyprocess_value.sizePolicy().hasHeightForWidth())
         self.botneck_keyprocess_value.setSizePolicy(sizePolicy4)
         self.botneck_keyprocess_value.setStyleSheet(qss)
+        self.botneck_keyprocess_value.setWordWrap(True)
         self.gridLayout_13.addWidget(self.botneck_keyprocess_value, 2, 1, 1, 1)
 
         self.botneck_keyprocess_ico = QtWidgets.QLabel(self.botneck_keyprocess_card)
@@ -1635,43 +1632,43 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_49.addWidget(self.botneck_keyprocess_card)
 
-        self.botneck_keyprocess_capacity_card = QtWidgets.QFrame(self.frame_167)
-        self.botneck_keyprocess_capacity_card.setObjectName(u"botneck_keyprocess_capacity_card")
-        sizePolicy4.setHeightForWidth(self.botneck_keyprocess_capacity_card.sizePolicy().hasHeightForWidth())
-        self.botneck_keyprocess_capacity_card.setSizePolicy(sizePolicy4)
-        self.botneck_keyprocess_capacity_card.setFrameShape(QtWidgets.QFrame.StyledPanel)
-        self.botneck_keyprocess_capacity_card.setFrameShadow(QtWidgets.QFrame.Raised)
-        self.shadow = QtWidgets.QGraphicsDropShadowEffect()
-        self.shadow.setBlurRadius(15)
-        self.shadow.setOffset(0, 0)
-        self.shadow.setColor(QtGui.QColor(0, 0, 0, 50))
-        self.botneck_keyprocess_capacity_card.setGraphicsEffect(self.shadow)
-        self.botneck_keyprocess_capacity_card.setStyleSheet(qss)
-        self.gridLayout_16 = QtWidgets.QGridLayout(self.botneck_keyprocess_capacity_card)
-        self.gridLayout_16.setObjectName(u"gridLayout_16")
-        self.label_130 = QtWidgets.QLabel(self.botneck_keyprocess_capacity_card)
-        self.label_130.setObjectName(u"label_130")
-        self.label_130.setAlignment(QtCore.Qt.AlignCenter)
-        self.label_130.setStyleSheet(qss)
-        self.gridLayout_16.addWidget(self.label_130, 0, 1, 1, 1)
+        # self.botneck_keyprocess_capacity_card = QtWidgets.QFrame(self.frame_167)
+        # self.botneck_keyprocess_capacity_card.setObjectName(u"botneck_keyprocess_capacity_card")
+        # sizePolicy4.setHeightForWidth(self.botneck_keyprocess_capacity_card.sizePolicy().hasHeightForWidth())
+        # self.botneck_keyprocess_capacity_card.setSizePolicy(sizePolicy4)
+        # self.botneck_keyprocess_capacity_card.setFrameShape(QtWidgets.QFrame.StyledPanel)
+        # self.botneck_keyprocess_capacity_card.setFrameShadow(QtWidgets.QFrame.Raised)
+        # self.shadow = QtWidgets.QGraphicsDropShadowEffect()
+        # self.shadow.setBlurRadius(15)
+        # self.shadow.setOffset(0, 0)
+        # self.shadow.setColor(QtGui.QColor(0, 0, 0, 50))
+        # self.botneck_keyprocess_capacity_card.setGraphicsEffect(self.shadow)
+        # self.botneck_keyprocess_capacity_card.setStyleSheet(qss)
+        # self.gridLayout_16 = QtWidgets.QGridLayout(self.botneck_keyprocess_capacity_card)
+        # self.gridLayout_16.setObjectName(u"gridLayout_16")
+        # self.label_130 = QtWidgets.QLabel(self.botneck_keyprocess_capacity_card)
+        # self.label_130.setObjectName(u"label_130")
+        # self.label_130.setAlignment(QtCore.Qt.AlignCenter)
+        # self.label_130.setStyleSheet(qss)
+        # self.gridLayout_16.addWidget(self.label_130, 0, 1, 1, 1)
 
-        self.botneck_keyprocess_capacity_value = QtWidgets.QLabel(self.botneck_keyprocess_capacity_card)
-        self.botneck_keyprocess_capacity_value.setObjectName(u"botneck_keyprocess_capacity_value")
-        sizePolicy4.setHeightForWidth(self.botneck_keyprocess_capacity_value.sizePolicy().hasHeightForWidth())
-        self.botneck_keyprocess_capacity_value.setSizePolicy(sizePolicy4)
-        self.botneck_keyprocess_capacity_value.setAlignment(QtCore.Qt.AlignCenter)
-        self.botneck_keyprocess_capacity_value.setStyleSheet(qss)
-        self.gridLayout_16.addWidget(self.botneck_keyprocess_capacity_value, 2, 1, 1, 1)
+        # self.botneck_keyprocess_capacity_value = QtWidgets.QLabel(self.botneck_keyprocess_capacity_card)
+        # self.botneck_keyprocess_capacity_value.setObjectName(u"botneck_keyprocess_capacity_value")
+        # sizePolicy4.setHeightForWidth(self.botneck_keyprocess_capacity_value.sizePolicy().hasHeightForWidth())
+        # self.botneck_keyprocess_capacity_value.setSizePolicy(sizePolicy4)
+        # self.botneck_keyprocess_capacity_value.setAlignment(QtCore.Qt.AlignCenter)
+        # self.botneck_keyprocess_capacity_value.setStyleSheet(qss)
+        # self.gridLayout_16.addWidget(self.botneck_keyprocess_capacity_value, 2, 1, 1, 1)
 
-        self.botneck_keyprocess_capacity_ico = QtWidgets.QLabel(self.botneck_keyprocess_capacity_card)
-        self.botneck_keyprocess_capacity_ico.setObjectName(u"botneck_keyprocess_capacity_ico")
-        icon28 = QtGui.QIcon()
-        icon28.addFile(resource_path(r"Icons\keyprocess_cycletime.ico"), QtCore.QSize(), QtGui.QIcon.Normal, QtGui.QIcon.Off)
-        self.botneck_keyprocess_capacity_ico.setPixmap(icon28.pixmap(96, 96))
-        self.gridLayout_16.addWidget(self.botneck_keyprocess_capacity_ico, 0, 0, 3, 1)
+        # self.botneck_keyprocess_capacity_ico = QtWidgets.QLabel(self.botneck_keyprocess_capacity_card)
+        # self.botneck_keyprocess_capacity_ico.setObjectName(u"botneck_keyprocess_capacity_ico")
+        # icon28 = QtGui.QIcon()
+        # icon28.addFile(resource_path(r"Icons\keyprocess_cycletime.ico"), QtCore.QSize(), QtGui.QIcon.Normal, QtGui.QIcon.Off)
+        # self.botneck_keyprocess_capacity_ico.setPixmap(icon28.pixmap(96, 96))
+        # self.gridLayout_16.addWidget(self.botneck_keyprocess_capacity_ico, 0, 0, 3, 1)
 
 
-        self.horizontalLayout_49.addWidget(self.botneck_keyprocess_capacity_card)
+        # self.horizontalLayout_49.addWidget(self.botneck_keyprocess_capacity_card)
 
         self.botneck_card = QtWidgets.QFrame(self.frame_167)
         self.botneck_card.setObjectName(u"botneck_card")
@@ -1698,6 +1695,7 @@ class Ui_MainWindow(object):
         sizePolicy4.setHeightForWidth(self.botneck_value.sizePolicy().hasHeightForWidth())
         self.botneck_value.setSizePolicy(sizePolicy4)
         self.botneck_value.setAlignment(QtCore.Qt.AlignCenter)
+        self.botneck_value.setWordWrap(True)
         self.botneck_value.setStyleSheet(qss)
         self.gridLayout_18.addWidget(self.botneck_value, 2, 1, 1, 1)
 
@@ -1815,6 +1813,10 @@ class Ui_MainWindow(object):
         sizePolicy10.setHorizontalStretch(0)
         sizePolicy10.setVerticalStretch(0)
         sizePolicy10.setHeightForWidth(self.botneck_capacityranking_chart.sizePolicy().hasHeightForWidth())
+        self.horizontalLayout_121 = QtWidgets.QHBoxLayout(self.botneck_capacityranking_chart)
+        self.horizontalLayout_121.setSpacing(0)
+        self.horizontalLayout_121.setObjectName(u"horizontalLayout_121")
+        self.horizontalLayout_121.setContentsMargins(0, 0, 0, 0)
         self.botneck_capacityranking_chart.setSizePolicy(sizePolicy10)
 
         self.verticalLayout_114.addWidget(self.botneck_capacityranking_chart)
@@ -2769,10 +2771,9 @@ class Ui_MainWindow(object):
         self.DT_DD_insert_btn.setObjectName(u"DT_DD_insert_btn")
         self.DT_DD_insert_btn.setMinimumSize(QtCore.QSize(200, 30))
         self.DT_DD_insert_btn.setStyleSheet(qss)
-        icon19 = QtGui.QIcon()
-        icon19.addFile(resource_path(u"Icons/plus.ico"),
-                       QtCore.QSize(), QtGui.QIcon.Normal, QtGui.QIcon.Off)
-        self.DT_DD_insert_btn.setIcon(icon19)
+        download_icon = QtGui.QIcon(resource_path(r"Icons/download.ico"))
+        self.DT_DD_insert_btn.setIcon(download_icon)
+        self.DT_DD_insert_btn.setIconSize(QtCore.QSize(24, 24))
         self.horizontalLayout_87.addWidget(self.DT_DD_insert_btn)
 
         self.horizontalSpacer_6 = QtWidgets.QSpacerItem(
@@ -5448,7 +5449,7 @@ class Ui_MainWindow(object):
         self.label_116.setObjectName(u"label_116")
         sizePolicy3.setHeightForWidth(self.label_116.sizePolicy().hasHeightForWidth())
         self.label_116.setSizePolicy(sizePolicy3)
-        self.label_116.setMaximumSize(QtCore.QSize(16777215, 25))
+        self.label_116.setMaximumSize(QtCore.QSize(16777215, 40))
         self.label_116.setStyleSheet(qss)
         self.gridLayout_8.addWidget(self.label_116, 0, 0, 1, 1)
 
@@ -5530,8 +5531,8 @@ class Ui_MainWindow(object):
         self.SP_part_summary_frame.setObjectName(u"SP_part_summary_frame")
         self.SP_part_summary_frame.setFrameShape(QtWidgets.QFrame.StyledPanel)
         self.SP_part_summary_frame.setFrameShadow(QtWidgets.QFrame.Raised)
-        self.SP_part_summary_frame.setMinimumSize(QtCore.QSize(400, 205))
-        sizePolicy11 = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.MinimumExpanding)
+        self.SP_part_summary_frame.setMinimumSize(QtCore.QSize(450, 205))
+        sizePolicy11 = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Preferred, QtWidgets.QSizePolicy.Preferred)
         sizePolicy11.setHorizontalStretch(0)
         sizePolicy11.setVerticalStretch(0)
         sizePolicy11.setHeightForWidth(
@@ -5630,10 +5631,11 @@ class Ui_MainWindow(object):
         self.SP_part_byarea_chart.setStyleSheet("background-color: transparent;")
         self.verticalLayout_94.addWidget(self.SP_part_byarea_chart)
         self.horizontalLayout_15.addWidget(self.SP_part_byarea_frame)
+        self.SP_part_byarea_frame.hide()
         self.gridLayout_10.addWidget(self.frame_171, 0, 0, 1, 2)
         self.frame_177 = QtWidgets.QFrame(self.frame_23)
         self.frame_177.setObjectName(u"frame_177")
-        sizePolicy16 = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.MinimumExpanding, QtWidgets.QSizePolicy.MinimumExpanding)
+        sizePolicy16 = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.MinimumExpanding, QtWidgets.QSizePolicy.Expanding)
         sizePolicy16.setHorizontalStretch(0)
         sizePolicy16.setVerticalStretch(0)
         sizePolicy16.setHeightForWidth(self.frame_177.sizePolicy().hasHeightForWidth())
@@ -5684,14 +5686,15 @@ class Ui_MainWindow(object):
 
         self.verticalLayout_98.addWidget(self.frame_52)
         self.gridLayout_10.addWidget(self.frame_177, 2, 1, 1, 1)
+        self.frame_177.hide()
         self.SP_key_insight_frame = QtWidgets.QFrame(self.frame_23)
         self.SP_key_insight_frame.setObjectName(u"SP_key_insight_frame")
         self.SP_key_insight_frame.setFrameShape(QtWidgets.QFrame.StyledPanel)
         self.SP_key_insight_frame.setFrameShadow(QtWidgets.QFrame.Raised)
         self.SP_key_insight_frame.setMinimumSize(QtCore.QSize(481, 207))
-        sizePolicy11.setHeightForWidth(
+        sizePolicy16.setHeightForWidth(
             self.SP_key_insight_frame.sizePolicy().hasHeightForWidth())
-        self.SP_key_insight_frame.setSizePolicy(sizePolicy11)
+        self.SP_key_insight_frame.setSizePolicy(sizePolicy16)
         self.shadow = QtWidgets.QGraphicsDropShadowEffect()
         self.shadow.setBlurRadius(15)
         self.shadow.setOffset(0, 0)
@@ -5779,7 +5782,6 @@ class Ui_MainWindow(object):
                                                         border: 1px solid #2563EB;
                                                     }
                                                          ''')
-        download_icon = QtGui.QIcon(resource_path(r"Icons/download.ico"))
         self.spare_part_download_btn.setIcon(download_icon)
         self.spare_part_download_btn.setIconSize(QtCore.QSize(32, 32))
         self.horizontalLayout_36.addWidget(self.spare_part_download_btn)
@@ -5999,10 +6001,6 @@ class Ui_MainWindow(object):
         self.horizontalLayout_13 = QtWidgets.QHBoxLayout(self.frame_17)
         self.horizontalLayout_13.setObjectName(u"horizontalLayout_13")
         self.horizontalLayout_13.setContentsMargins(-1, 0, 0, 0)
-        self.label_22 = QtWidgets.QLabel(self.frame_17)
-        self.label_22.setObjectName(u"label_22")
-        self.label_22.setMaximumSize(QtCore.QSize(120, 16777215))
-        self.horizontalLayout_13.addWidget(self.label_22)
         self.inventory_update_date = QtWidgets.QLabel(self.frame_17)
         self.inventory_update_date.setObjectName(u"inventory_update_date")
         self.horizontalLayout_13.addWidget(self.inventory_update_date)
@@ -6235,8 +6233,6 @@ class Ui_MainWindow(object):
         self.groupBox_4.setTitle(_translate("MainWindow", u"Model", None))
         self.groupBox_5.setTitle(_translate("MainWindow", u"Line", None))
         self.groupBox_6.setTitle(_translate("MainWindow", u"Process", None))
-        self.OEE_load_filter_btn.setText(
-            _translate("MainWindow", u"Load", None))
         self.label_64.setText(_translate("MainWindow", u"OK Quantity", None))
         self.label_65.setText(_translate("MainWindow", u"Net Time vs Output", None))
         self.OEE_NG_qty_lbl.setText(_translate("MainWindow", u"", None))
@@ -6319,8 +6315,6 @@ class Ui_MainWindow(object):
         self.Stock_btn.setText(_translate("MainWindow", "Spare parts"))
         self.label_20.setText(_translate(
             "MainWindow", u"<html><head/><body><p align=\"center\"><span style=\" font-size:20pt; font-weight:600; color:#9d0000;\">Spare parts inventory management</span></p></body></html>", None))
-        self.label_22.setText(_translate(
-            "MainWindow", u"Inventory update from:", None))
         self.inventory_update_date.setText(_translate("MainWindow", u"", None))
         self.update_inventory_btn.setText(
             _translate("MainWindow", u"Update", None))
@@ -6487,7 +6481,7 @@ class Ui_MainWindow(object):
         self.label_76.setText(_translate("MainWindow", u"Machine code", None))
         self.DT_DD_load_btn.setText(_translate("MainWindow", u"Load", None))
         self.DT_DD_insert_btn.setText(
-            _translate("MainWindow", u"Insert", None))
+            _translate("MainWindow", u"Download", None))
         self.DT_DD_update_btn.setText(
             _translate("MainWindow", u"Update", None))
         self.label_77.setText(_translate(
@@ -6501,7 +6495,6 @@ class Ui_MainWindow(object):
         self.groupBox_7.setTitle(_translate("MainWindow", u"Area", None))
         self.groupBox_8.setTitle(_translate("MainWindow", u"Model", None))
         self.groupBox_9.setTitle(_translate("MainWindow", u"Line", None))
-        self.groupBox_10.setTitle(_translate("MainWindow", u"Process", None))
         self.groupBox_11.setTitle(_translate("MainWindow", u"Period", None))
         self.OEE_Data_period_edit.setDisplayFormat(_translate("MainWindow", u"MMM-yy", None))
         self.OEE_Data_Load_btn.setText(_translate("MainWindow", u"Load", None))
@@ -6518,9 +6511,12 @@ class Ui_MainWindow(object):
         self.OEE_overview_mode_btn.setText(_translate("MainWindow", u"Overview", None))
         self.OEE_detail_mode_btn.setText(_translate("MainWindow", u"Detail", None))
         self.label_117.setText(_translate("MainWindow", u"Area OEE", None))
-        self.label_119.setText(_translate("MainWindow", u"Highest Performance", None))
-        self.label_121.setText(_translate("MainWindow", u"Lowest Performance", None))
-        self.label_124.setText(_translate("MainWindow", u"Runned Models (IATF)", None))
+        # self.label_119.setText(_translate("MainWindow", u"Highest Performance", None))
+        # self.label_121.setText(_translate("MainWindow", u"Lowest Performance", None))
+        # self.label_124.setText(_translate("MainWindow", u"Runned Models (IATF)", None))
+        self.label_119.setText(_translate("MainWindow", u"", None))
+        self.label_121.setText(_translate("MainWindow", u"", None))
+        self.label_124.setText(_translate("MainWindow", u"", None))
         self.label_79.setText(_translate("MainWindow", u"Area KPIs Setting", None))
         self.label_90.setText(_translate("MainWindow", u"OEE", None))
         self.label_97.setText(_translate("MainWindow", u"MTTR", None))
@@ -6540,9 +6536,9 @@ class Ui_MainWindow(object):
         self.label_25.setText(_translate("MainWindow", u"TOTAL SPARE PART", None))
         self.label_105.setText(_translate("MainWindow", u"TOTAL STOCK VALUE", None))
         self.label_110.setText(_translate("MainWindow", u"CRITICAL PART", None))
-        self.label_112.setText(_translate("MainWindow", u"CRITICAL STATUS PART", None))
-        self.label_116.setText(_translate("MainWindow", u"MONTHLY PLANNED STATUS PART", None))
-        self.label_125.setText(_translate("MainWindow", u"ABOVE TARGET STATUS PART", None))
+        self.label_112.setText(_translate("MainWindow", u"CRITICAL REPLENISHMENT", None))
+        self.label_116.setText(_translate("MainWindow", u"MONTHLY PLANNED\nREPLENISHMENT", None))
+        self.label_125.setText(_translate("MainWindow", u"ABOVE TARGET PART", None))
         self.label_126.setText(_translate("MainWindow", u"SPARE PART STATUS SUMMARY", None))
         self.label_127.setText(_translate("MainWindow", u"SPARE PART STATUS BY PART TYPE", None))
         self.label_128.setText(_translate("MainWindow", u"SPARE PART STATUS BY AREA", None))
@@ -6559,9 +6555,9 @@ class Ui_MainWindow(object):
         self.label_115.setText(_translate("MainWindow", u"Key Process", None))
         self.botneck_keyprocess_value.setText("N/A")
         self.botneck_keyprocess_ico.setText("")
-        self.label_130.setText(_translate("MainWindow", u"Key Process Capacity", None))
-        self.botneck_keyprocess_capacity_value.setText("N/A")
-        self.botneck_keyprocess_capacity_ico.setText("")
+        # self.label_130.setText(_translate("MainWindow", u"Key Process Capacity", None))
+        # self.botneck_keyprocess_capacity_value.setText("N/A")
+        # self.botneck_keyprocess_capacity_ico.setText("")
         self.label_134.setText(_translate("MainWindow", u"Bottleneck", None))
         self.botneck_value.setText("N/A")
         self.botneck_ico.setText("")

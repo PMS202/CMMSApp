@@ -12,15 +12,15 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 from Database.MariaDB import Database_process
 
-excel_file_path = r"C:\Users\2173452100291\Downloads\HieuMPX.xlsx"
+excel_file_path = r"C:\Users\2173452100291\Downloads\bottleneck (1) (1).xlsx"
 
 def read_excel_file(file_path):
     try:
-        df = pd.read_excel(file_path, sheet_name="Sheet1")
+        df = pd.read_excel(file_path, sheet_name="MPX")
         # df = df.replace({np.nan: 0})
-        time_columns = ["Start_Time", "Start_Repair_Time", "End_Time"]
-        for col in time_columns:
-            df[col] = df[col].apply(normalize_time)
+        # time_columns = ["Start_Time", "Start_Repair_Time", "End_Time"]
+        # for col in time_columns:
+        #     df[col] = df[col].apply(normalize_time)
         return df
     except Exception as e:
         print(f"Error reading Excel file: {e}")
@@ -67,22 +67,32 @@ def insert(df):
     DB = Database_process()
 
     sql =   """
-            UPDATE downtime_records as dr
-            SET dr.machine_id = :machine_code
-            WHERE dr.downtime_record_id = :downtime_record_id;
+                UPDATE production_route_process
+                SET process_cycle_time = :process_cycle_time
+                WHERE revision_id = (
+                    SELECT prr.revision_id
+                    FROM production_route_revision as prr
+                    JOIN production_route AS pr
+                    ON prr.route_id = pr.route_id
+                    JOIN product_models_oee AS pmo
+                    ON pr.model_id = pmo.model_id
+                    JOIN production_lines AS pl
+                    ON pr.line_id = pl.line_id
+                    WHERE pl.line_name = :line_name AND pmo.model_name = :model_name
+                ) AND process_name = :process_name;
+                ;
             """
     param_list = []
     try:
         df_filtered = df
         for index, row in df_filtered.iterrows():
             param_list.append({
-                "downtime_record_id": row["Downtime_ID"],
-                "downtime_start_time": row["Start_Time"],
-                "downtime_start_repair_time": row["Start_Repair_Time"],
-                "downtime_end_time": row["End_Time"],
-                "staff_name": row["Staff_Name"],
-                "error_code": row["Error_Code"],
-                "machine_code": row["Machine_Code"]
+                "model_name" : str(row["model_name"]),
+                "line_name" : str(row["line_name"]),
+                "process_name" : str(row["process_name"]),
+                "sequence_number" : str(row["sequence_number"]),
+                "number_of_machines" : str(row["number_of_machines"]),
+                "process_cycle_time" : str(row["process_cycle_time"])
             })
         DB.executemany(sql = sql, params_list= param_list)
     except Exception as e:
