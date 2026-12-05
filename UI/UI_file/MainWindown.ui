@@ -559,7 +559,7 @@
            <item>
             <widget class="QStackedWidget" name="OEE_stacked_widget">
              <property name="currentIndex">
-              <number>2</number>
+              <number>0</number>
              </property>
              <widget class="QWidget" name="OEE_Dashboard_page">
               <layout class="QVBoxLayout" name="verticalLayout_59">
@@ -2774,30 +2774,39 @@
                      <enum>QFrame::Raised</enum>
                     </property>
                     <layout class="QGridLayout" name="gridLayout_14">
-                     <item row="0" column="1">
+                     <item row="2" column="1">
+                      <widget class="QLabel" name="botneck_process_value">
+                       <property name="sizePolicy">
+                        <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+                         <horstretch>0</horstretch>
+                         <verstretch>0</verstretch>
+                        </sizepolicy>
+                       </property>
+                       <property name="text">
+                        <string/>
+                       </property>
+                       <property name="alignment">
+                        <set>Qt::AlignCenter</set>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="0" column="0" rowspan="3">
+                      <widget class="QLabel" name="botneck_process_ico">
+                       <property name="text">
+                        <string/>
+                       </property>
+                       <property name="scaledContents">
+                        <bool>false</bool>
+                       </property>
+                      </widget>
+                     </item>
+                     <item row="1" column="1">
                       <widget class="QLabel" name="label_111">
                        <property name="text">
                         <string>Process</string>
                        </property>
                        <property name="alignment">
                         <set>Qt::AlignCenter</set>
-                       </property>
-                      </widget>
-                     </item>
-                     <item row="1" column="1">
-                      <widget class="QLabel" name="botneck_process_value">
-                       <property name="text">
-                        <string/>
-                       </property>
-                       <property name="alignment">
-                        <set>Qt::AlignCenter</set>
-                       </property>
-                      </widget>
-                     </item>
-                     <item row="0" column="0" rowspan="2">
-                      <widget class="QLabel" name="botneck_process_ico">
-                       <property name="text">
-                        <string/>
                        </property>
                       </widget>
                      </item>
@@ -2850,7 +2859,7 @@
                    </widget>
                   </item>
                   <item>
-                   <widget class="QFrame" name="botneck_keyprocess_cycletime_card">
+                   <widget class="QFrame" name="botneck_keyprocess_capacity_card">
                     <property name="sizePolicy">
                      <sizepolicy hsizetype="Preferred" vsizetype="MinimumExpanding">
                       <horstretch>0</horstretch>
@@ -2875,14 +2884,14 @@
                       </widget>
                      </item>
                      <item row="0" column="0" rowspan="3">
-                      <widget class="QLabel" name="botneck_keyprocess_cycletime_ico">
+                      <widget class="QLabel" name="botneck_keyprocess_capacity_ico">
                        <property name="text">
                         <string/>
                        </property>
                       </widget>
                      </item>
                      <item row="1" column="1" rowspan="2">
-                      <widget class="QLabel" name="botneck_keyprocess_cycletime_value">
+                      <widget class="QLabel" name="botneck_keyprocess_capacity_value">
                        <property name="text">
                         <string/>
                        </property>
@@ -2940,7 +2949,7 @@
                    </widget>
                   </item>
                   <item>
-                   <widget class="QFrame" name="botneck_cycletime_card">
+                   <widget class="QFrame" name="botneck_capacity_card">
                     <property name="sizePolicy">
                      <sizepolicy hsizetype="Preferred" vsizetype="MinimumExpanding">
                       <horstretch>0</horstretch>
@@ -2965,14 +2974,17 @@
                       </widget>
                      </item>
                      <item row="0" column="0" rowspan="3">
-                      <widget class="QLabel" name="botneck_cycletime_ico">
+                      <widget class="QLabel" name="botneck_capacity_ico">
                        <property name="text">
                         <string/>
                        </property>
                       </widget>
                      </item>
                      <item row="1" column="1" rowspan="2">
-                      <widget class="QLabel" name="botneck_cycletime_value">
+                      <widget class="QLabel" name="botneck_capacity_value">
+                       <property name="frameShape">
+                        <enum>QFrame::Box</enum>
+                       </property>
                        <property name="text">
                         <string/>
                        </property>
@@ -2995,29 +3007,14 @@
                  <property name="frameShadow">
                   <enum>QFrame::Raised</enum>
                  </property>
-                 <layout class="QVBoxLayout" name="verticalLayout_116">
-                  <property name="spacing">
-                   <number>0</number>
-                  </property>
-                  <property name="leftMargin">
-                   <number>0</number>
-                  </property>
-                  <property name="topMargin">
-                   <number>0</number>
-                  </property>
-                  <property name="rightMargin">
-                   <number>0</number>
-                  </property>
-                  <property name="bottomMargin">
-                   <number>0</number>
-                  </property>
-                  <item>
-                   <widget class="QFrame" name="frame_179">
-                    <property name="sizePolicy">
-                     <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
-                      <horstretch>0</horstretch>
-                      <verstretch>0</verstretch>
-                     </sizepolicy>
+                 <layout class="QGridLayout" name="gridLayout_15">
+                  <item row="0" column="0">
+                   <widget class="QFrame" name="botneck_productionflow_frame">
+                    <property name="minimumSize">
+                     <size>
+                      <width>700</width>
+                      <height>0</height>
+                     </size>
                     </property>
                     <property name="frameShape">
                      <enum>QFrame::StyledPanel</enum>
@@ -3025,175 +3022,133 @@
                     <property name="frameShadow">
                      <enum>QFrame::Raised</enum>
                     </property>
-                    <layout class="QHBoxLayout" name="horizontalLayout_122">
+                    <layout class="QVBoxLayout" name="verticalLayout_116">
                      <item>
-                      <widget class="QFrame" name="botneck_productionflow_frame">
-                       <property name="minimumSize">
-                        <size>
-                         <width>700</width>
-                         <height>0</height>
-                        </size>
+                      <widget class="QLabel" name="label_109">
+                       <property name="text">
+                        <string>Production Flow</string>
                        </property>
-                       <property name="frameShape">
-                        <enum>QFrame::StyledPanel</enum>
-                       </property>
-                       <property name="frameShadow">
-                        <enum>QFrame::Raised</enum>
-                       </property>
-                       <layout class="QVBoxLayout" name="verticalLayout_115">
-                        <item>
-                         <widget class="QLabel" name="label_51">
-                          <property name="text">
-                           <string>Production Flow</string>
-                          </property>
-                         </widget>
-                        </item>
-                        <item>
-                         <widget class="QScrollArea" name="botneck_productionflow_scrollArea">
-                          <property name="sizePolicy">
-                           <sizepolicy hsizetype="MinimumExpanding" vsizetype="MinimumExpanding">
-                            <horstretch>0</horstretch>
-                            <verstretch>0</verstretch>
-                           </sizepolicy>
-                          </property>
-                          <property name="frameShape">
-                           <enum>QFrame::NoFrame</enum>
-                          </property>
-                          <property name="verticalScrollBarPolicy">
-                           <enum>Qt::ScrollBarAlwaysOff</enum>
-                          </property>
-                          <property name="widgetResizable">
-                           <bool>true</bool>
-                          </property>
-                          <widget class="QWidget" name="botneck_productionflow_widget">
-                           <property name="geometry">
-                            <rect>
-                             <x>0</x>
-                             <y>0</y>
-                             <width>680</width>
-                             <height>172</height>
-                            </rect>
-                           </property>
-                           <layout class="QHBoxLayout" name="horizontalLayout_36">
-                            <property name="spacing">
-                             <number>0</number>
-                            </property>
-                            <property name="leftMargin">
-                             <number>0</number>
-                            </property>
-                            <property name="topMargin">
-                             <number>0</number>
-                            </property>
-                            <property name="rightMargin">
-                             <number>0</number>
-                            </property>
-                            <property name="bottomMargin">
-                             <number>0</number>
-                            </property>
-                           </layout>
-                          </widget>
-                         </widget>
-                        </item>
-                       </layout>
                       </widget>
                      </item>
                      <item>
-                      <widget class="QFrame" name="botneck_processdetail_frame">
+                      <widget class="QScrollArea" name="botneck_productionflow_scrollArea_2">
+                       <property name="sizePolicy">
+                        <sizepolicy hsizetype="MinimumExpanding" vsizetype="MinimumExpanding">
+                         <horstretch>0</horstretch>
+                         <verstretch>0</verstretch>
+                        </sizepolicy>
+                       </property>
                        <property name="frameShape">
-                        <enum>QFrame::StyledPanel</enum>
+                        <enum>QFrame::NoFrame</enum>
                        </property>
-                       <property name="frameShadow">
-                        <enum>QFrame::Raised</enum>
+                       <property name="verticalScrollBarPolicy">
+                        <enum>Qt::ScrollBarAlwaysOff</enum>
                        </property>
-                       <layout class="QVBoxLayout" name="verticalLayout_113">
-                        <item>
-                         <widget class="QLabel" name="label_48">
-                          <property name="text">
-                           <string>Process Detail</string>
-                          </property>
-                         </widget>
-                        </item>
-                        <item>
-                         <widget class="QTableView" name="botneck_processdetail_table">
-                          <property name="frameShape">
-                           <enum>QFrame::NoFrame</enum>
-                          </property>
-                         </widget>
-                        </item>
+                       <property name="widgetResizable">
+                        <bool>true</bool>
+                       </property>
+                       <widget class="QWidget" name="botneck_productionflow_widget_2">
+                        <property name="geometry">
+                         <rect>
+                          <x>0</x>
+                          <y>0</y>
+                          <width>100</width>
+                          <height>30</height>
+                         </rect>
+                        </property>
+                        <layout class="QHBoxLayout" name="horizontalLayout_120">
+                         <property name="spacing">
+                          <number>0</number>
+                         </property>
+                         <property name="leftMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="topMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="rightMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="bottomMargin">
+                          <number>0</number>
+                         </property>
+                        </layout>
+                       </widget>
+                      </widget>
+                     </item>
+                    </layout>
+                   </widget>
+                  </item>
+                  <item row="0" column="1" rowspan="2">
+                   <widget class="QFrame" name="botneck_capacityranking_frame">
+                    <property name="frameShape">
+                     <enum>QFrame::StyledPanel</enum>
+                    </property>
+                    <property name="frameShadow">
+                     <enum>QFrame::Raised</enum>
+                    </property>
+                    <layout class="QVBoxLayout" name="verticalLayout_114">
+                     <item>
+                      <widget class="QLabel" name="label_107">
+                       <property name="text">
+                        <string>Capacity Ranking</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item>
+                      <widget class="QWidget" name="botneck_capacityranking_chart" native="true">
+                       <property name="sizePolicy">
+                        <sizepolicy hsizetype="Preferred" vsizetype="MinimumExpanding">
+                         <horstretch>0</horstretch>
+                         <verstretch>0</verstretch>
+                        </sizepolicy>
+                       </property>
+                       <layout class="QHBoxLayout" name="horizontalLayout_121">
+                        <property name="spacing">
+                         <number>0</number>
+                        </property>
+                        <property name="leftMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="topMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="rightMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="bottomMargin">
+                         <number>0</number>
+                        </property>
                        </layout>
                       </widget>
                      </item>
                     </layout>
                    </widget>
                   </item>
-                  <item>
-                   <widget class="QFrame" name="frame_174">
+                  <item row="1" column="0">
+                   <widget class="QFrame" name="botneck_capacityprocess_frame">
                     <property name="frameShape">
                      <enum>QFrame::StyledPanel</enum>
                     </property>
                     <property name="frameShadow">
                      <enum>QFrame::Raised</enum>
                     </property>
-                    <layout class="QHBoxLayout" name="horizontalLayout_123">
+                    <layout class="QVBoxLayout" name="verticalLayout_112">
                      <item>
-                      <widget class="QFrame" name="botneck_capacityprocess_frame">
-                       <property name="frameShape">
-                        <enum>QFrame::StyledPanel</enum>
+                      <widget class="QLabel" name="label_108">
+                       <property name="text">
+                        <string>Capacity by Process</string>
                        </property>
-                       <property name="frameShadow">
-                        <enum>QFrame::Raised</enum>
-                       </property>
-                       <layout class="QVBoxLayout" name="verticalLayout_112">
-                        <item>
-                         <widget class="QLabel" name="label_108">
-                          <property name="text">
-                           <string>Capacity by Process</string>
-                          </property>
-                         </widget>
-                        </item>
-                        <item>
-                         <widget class="QWidget" name="botneck_capacityprocess_chart" native="true">
-                          <property name="sizePolicy">
-                           <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
-                            <horstretch>0</horstretch>
-                            <verstretch>0</verstretch>
-                           </sizepolicy>
-                          </property>
-                         </widget>
-                        </item>
-                       </layout>
                       </widget>
                      </item>
                      <item>
-                      <widget class="QFrame" name="botneck_capacityranking_frame">
-                       <property name="frameShape">
-                        <enum>QFrame::StyledPanel</enum>
+                      <widget class="QWidget" name="botneck_capacityprocess_chart" native="true">
+                       <property name="sizePolicy">
+                        <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+                         <horstretch>0</horstretch>
+                         <verstretch>0</verstretch>
+                        </sizepolicy>
                        </property>
-                       <property name="frameShadow">
-                        <enum>QFrame::Raised</enum>
-                       </property>
-                       <layout class="QVBoxLayout" name="verticalLayout_114">
-                        <item>
-                         <widget class="QLabel" name="label_107">
-                          <property name="text">
-                           <string>Capacity Ranking</string>
-                          </property>
-                         </widget>
-                        </item>
-                        <item>
-                         <widget class="QTableView" name="botneck_capacityranking_table">
-                          <property name="sizePolicy">
-                           <sizepolicy hsizetype="Minimum" vsizetype="Expanding">
-                            <horstretch>0</horstretch>
-                            <verstretch>0</verstretch>
-                           </sizepolicy>
-                          </property>
-                          <property name="frameShape">
-                           <enum>QFrame::NoFrame</enum>
-                          </property>
-                         </widget>
-                        </item>
-                       </layout>
                       </widget>
                      </item>
                     </layout>
@@ -3399,7 +3354,7 @@
            <item>
             <widget class="QStackedWidget" name="DT_stacked_widget">
              <property name="currentIndex">
-              <number>1</number>
+              <number>2</number>
              </property>
              <widget class="QWidget" name="DT_Dashboard_widget">
               <layout class="QHBoxLayout" name="horizontalLayout_67">
@@ -5777,7 +5732,7 @@
                        </property>
                        <property name="icon">
                         <iconset>
-                         <normaloff>../../../../Icons/Add_new.ico</normaloff>../../../../Icons/Add_new.ico</iconset>
+                         <normaloff>../../../../../../Icons/Add_new.ico</normaloff>../../../../../../Icons/Add_new.ico</iconset>
                        </property>
                        <property name="iconSize">
                         <size>
@@ -5800,7 +5755,7 @@
                        </property>
                        <property name="icon">
                         <iconset>
-                         <normaloff>../../../../Icons/Document_search.ico</normaloff>../../../../Icons/Document_search.ico</iconset>
+                         <normaloff>../../../../../../Icons/Document_search.ico</normaloff>../../../../../../Icons/Document_search.ico</iconset>
                        </property>
                        <property name="iconSize">
                         <size>
@@ -5823,7 +5778,7 @@
                        </property>
                        <property name="icon">
                         <iconset>
-                         <normaloff>../../../../Icons/Fillter.ico</normaloff>../../../../Icons/Fillter.ico</iconset>
+                         <normaloff>../../../../../../Icons/Fillter.ico</normaloff>../../../../../../Icons/Fillter.ico</iconset>
                        </property>
                        <property name="iconSize">
                         <size>
@@ -5846,7 +5801,7 @@
                        </property>
                        <property name="icon">
                         <iconset>
-                         <normaloff>../../../../Icons/reset.ico</normaloff>../../../../Icons/reset.ico</iconset>
+                         <normaloff>../../../../../../Icons/reset.ico</normaloff>../../../../../../Icons/reset.ico</iconset>
                        </property>
                        <property name="iconSize">
                         <size>
@@ -6436,7 +6391,7 @@
              </size>
             </property>
             <property name="currentIndex">
-             <number>0</number>
+             <number>2</number>
             </property>
             <widget class="QWidget" name="Home_page_M">
              <widget class="QTableView" name="Maintenance_table">
@@ -9510,7 +9465,7 @@
              </property>
              <property name="icon">
               <iconset>
-               <normaloff>../../../../Icons/Dashboard.ico</normaloff>../../../../Icons/Dashboard.ico</iconset>
+               <normaloff>../../../../../../Icons/Dashboard.ico</normaloff>../../../../../../Icons/Dashboard.ico</iconset>
              </property>
              <property name="iconSize">
               <size>
@@ -9559,7 +9514,7 @@
         <item>
          <widget class="QStackedWidget" name="Stock_control_stacked_widget">
           <property name="currentIndex">
-           <number>0</number>
+           <number>1</number>
           </property>
           <widget class="QWidget" name="Stock_dashboard_page">
            <layout class="QVBoxLayout" name="verticalLayout_17">
@@ -10043,7 +9998,7 @@
                      <item>
                       <widget class="QFrame" name="SP_part_summary_frame">
                        <property name="sizePolicy">
-                        <sizepolicy hsizetype="Expanding" vsizetype="MinimumExpanding">
+                        <sizepolicy hsizetype="Expanding" vsizetype="Minimum">
                          <horstretch>0</horstretch>
                          <verstretch>0</verstretch>
                         </sizepolicy>
@@ -10359,7 +10314,7 @@
                            </size>
                           </property>
                           <property name="text">
-                           <string>sa</string>
+                           <string/>
                           </property>
                           <property name="margin">
                            <number>20</number>
@@ -10434,7 +10389,7 @@
                   <item row="2" column="0" rowspan="2">
                    <widget class="QFrame" name="SP_part_alert_frame">
                     <property name="sizePolicy">
-                     <sizepolicy hsizetype="MinimumExpanding" vsizetype="Preferred">
+                     <sizepolicy hsizetype="MinimumExpanding" vsizetype="MinimumExpanding">
                       <horstretch>0</horstretch>
                       <verstretch>0</verstretch>
                      </sizepolicy>
@@ -10468,28 +10423,84 @@
                       <number>6</number>
                      </property>
                      <item>
-                      <widget class="QLabel" name="label_129">
+                      <widget class="QFrame" name="frame_69">
                        <property name="sizePolicy">
                         <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
                          <horstretch>0</horstretch>
                          <verstretch>0</verstretch>
                         </sizepolicy>
                        </property>
-                       <property name="minimumSize">
-                        <size>
-                         <width>0</width>
-                         <height>0</height>
-                        </size>
+                       <property name="frameShape">
+                        <enum>QFrame::StyledPanel</enum>
                        </property>
-                       <property name="maximumSize">
-                        <size>
-                         <width>16777215</width>
-                         <height>25</height>
-                        </size>
+                       <property name="frameShadow">
+                        <enum>QFrame::Raised</enum>
                        </property>
-                       <property name="text">
-                        <string>SPARE PART STATUS ALERT TABLE</string>
-                       </property>
+                       <layout class="QHBoxLayout" name="horizontalLayout_36">
+                        <property name="spacing">
+                         <number>0</number>
+                        </property>
+                        <property name="leftMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="topMargin">
+                         <number>0</number>
+                        </property>
+                        <property name="rightMargin">
+                         <number>10</number>
+                        </property>
+                        <property name="bottomMargin">
+                         <number>10</number>
+                        </property>
+                        <item>
+                         <widget class="QLabel" name="label_129">
+                          <property name="sizePolicy">
+                           <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
+                            <horstretch>0</horstretch>
+                            <verstretch>0</verstretch>
+                           </sizepolicy>
+                          </property>
+                          <property name="minimumSize">
+                           <size>
+                            <width>0</width>
+                            <height>0</height>
+                           </size>
+                          </property>
+                          <property name="maximumSize">
+                           <size>
+                            <width>16777215</width>
+                            <height>25</height>
+                           </size>
+                          </property>
+                          <property name="text">
+                           <string>SPARE PART STATUS ALERT TABLE</string>
+                          </property>
+                         </widget>
+                        </item>
+                        <item>
+                         <spacer name="horizontalSpacer_17">
+                          <property name="orientation">
+                           <enum>Qt::Horizontal</enum>
+                          </property>
+                          <property name="sizeHint" stdset="0">
+                           <size>
+                            <width>40</width>
+                            <height>20</height>
+                           </size>
+                          </property>
+                         </spacer>
+                        </item>
+                        <item>
+                         <widget class="QPushButton" name="spare_part_download_btn">
+                          <property name="text">
+                           <string/>
+                          </property>
+                          <property name="flat">
+                           <bool>true</bool>
+                          </property>
+                         </widget>
+                        </item>
+                       </layout>
                       </widget>
                      </item>
                      <item>

@@ -1,15 +1,18 @@
 App bị crash do lỗi:
-addFile(self, fileName: Optional[str], size: QSize = QSize(), mode: QIcon.Mode = QIcon.Normal, state: QIcon.State = QIcon.Off): argument 2 has unexpected type 'Mode'
+'Ui_MainWindow' object has no attribute 'groupBox_10'
 
 Chi tiết Traceback:
 Traceback (most recent call last):
-  File "c:\Users\2173452100291\Documents\CMMSApp\CMMSApp.py", line 13241, in <module>
+  File "c:\Users\2173452100291\Documents\CMMSApp\CMMSApp.py", line 13815, in <module>
     main()
-  File "c:\Users\2173452100291\Documents\CMMSApp\CMMSApp.py", line 13218, in main
+  File "c:\Users\2173452100291\Documents\CMMSApp\CMMSApp.py", line 13792, in main
     window = OEEAppWindow(login.login_info)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "c:\Users\2173452100291\Documents\CMMSApp\CMMSApp.py", line 78, in __init__
+  File "c:\Users\2173452100291\Documents\CMMSApp\CMMSApp.py", line 79, in __init__
     self.ui.setupUi(self)
-  File "c:\Users\2173452100291\Documents\CMMSApp\UI\MainWindown.py", line 5767, in setupUi
-    download_icon.addFile(resource_path(r"Icons/download.ico"), QtGui.QIcon.Normal, QtGui.QIcon.Off)
-TypeError: addFile(self, fileName: Optional[str], size: QSize = QSize(), mode: QIcon.Mode = QIcon.Normal, state: QIcon.State = QIcon.Off): argument 2 has unexpected type 'Mode'
+  File "c:\Users\2173452100291\Documents\CMMSApp\UI\MainWindown.py", line 6219, in setupUi
+    self.retranslateUi(MainWindow)
+  File "c:\Users\2173452100291\Documents\CMMSApp\UI\MainWindown.py", line 6505, in retranslateUi
+    self.groupBox_10.setTitle(_translate("MainWindow", u"Process", None))
+    ^^^^^^^^^^^^^^^^
+AttributeError: 'Ui_MainWindow' object has no attribute 'groupBox_10'
